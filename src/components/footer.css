@@ -1,0 +1,143 @@
+#footer {
+	width: 100%;
+	padding: 20px 0 10px;
+	background: #38383c;
+	overflow: hidden;
+	padding-bottom: 40px;
+}
+#footer > article {
+	width: 1080px;
+	margin: 0 auto;
+	overflow: hidden;
+}
+#footer h2 {
+	float: left;
+	margin: 8px 0 0 0px;
+}
+#footer > article > div {
+	float: right;
+	width: 1080px;
+	position: relative;
+}
+#footer dl {
+	font-size: 14px;
+	color: #d1d2d4;
+	overflow: hidden;
+}
+#footer dt {
+	font-weight: 500;
+	clear: both;
+}
+#footer dd {
+	margin: 7px 20px 0 0;
+	float: left;
+}
+#footer p {
+	margin-top: 20px;
+	font-size: 12px !important;
+	color: #909090;
+	font-weight: 300;
+}
+#footer span.link {
+	display: block;
+	position: absolute;
+	top: -20px;
+	right: 20px;
+	font-size: 18px;
+	font-weight: 300;
+	color: #fff;
+	border-bottom: 1px solid #d7d7d7;
+	padding-top: 8px;
+	padding-bottom: 4px;
+	background: url("/2024_programbook/img/bullet_tel.png") 0 0 no-repeat;
+	padding-left: 32px;
+}
+#footer span.link em {
+	color: #fc6170;
+}
+#footer span.link a {
+	color: #fff;
+}
+
+@media screen and (max-width: 1100px) {
+	/*#footer*/
+	#footer {
+		padding: 20px 0 0;
+		text-align: center;
+	}
+	#footer > article {
+		width: 100%;
+	}
+	#footer h2 {
+		float: none;
+		margin: 0;
+	}
+	#footer > article > div {
+		float: none;
+		width: 100%;
+		border-top: 1px solid #4d4d4d;
+		margin-top: 25px;
+		padding-top: 20px;
+	}
+	#footer dl {
+		display: none;
+		overflow: hidden;
+		padding-bottom: 20px;
+	}
+	#footer dt {
+		padding-bottom: 0px;
+	}
+	#footer dd {
+		margin: 0;
+		float: none;
+		display: inline-block;
+	}
+	#footer p {
+		margin: 15px 0 20px;
+		font-size: 10px !important;
+	}
+	#footer span.link {
+		display: inline-block;
+		position: static;
+		margin-top: 10px;
+	}
+}
+
+@media screen and (max-width: 650px) {
+	/*#footer*/
+	#footer {
+		padding: 20px 0 0;
+		text-align: center;
+	}
+	#footer > article {
+		width: 100%;
+	}
+	#footer h2 {
+		float: none;
+		margin: 0;
+	}
+	#footer > article > div {
+		float: none;
+		width: 100%;
+		border-top: 1px solid #4d4d4d;
+		margin-top: 25px;
+		padding-top: 20px;
+	}
+	#footer dl {
+		display: none;
+		overflow: hidden;
+		padding-bottom: 20px;
+	}
+	#footer dt {
+		padding-bottom: 0px;
+	}
+	#footer dd {
+		margin: 0;
+		float: none;
+		display: inline-block;
+	}
+	#footer p {
+		margin: 15px 0 20px;
+		font-size: 10px !important;
+	}
+}

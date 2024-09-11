@@ -1,0 +1,36 @@
+main {
+	background: center center/cover no-repeat;
+}
+/* AllLoding */
+.loding-wrap {
+	position: fixed;
+	width: 100%;
+	height: 100%;
+	top: 0;
+	left: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+/* NotPage */
+#notPage {
+	width: 100%;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	/* flex-wrap: nowrap; */
+	text-align: center;
+}
+/* Conference */
+.admin-set {
+	padding: 10px 20px;
+}
+.admin-set > div {
+	padding-top: 5px;
+}
+.admin-set .gap {
+	width: 10px;
+	text-align: center;
+	display: inline-block;
+}

@@ -1,0 +1,964 @@
+body {
+	word-break: keep-all;
+	word-wrap: break-word;
+	letter-spacing: -0.05em;
+}
+.not_scroll {
+	height: 100%;
+	position: fixed;
+	width: 100%;
+	overflow: hidden;
+}
+.cursor_default {
+	cursor: default;
+}
+/* HEADER 메뉴 S */
+
+body.header_black #header {
+	background: #131218;
+}
+body.header_black #header::before {
+	background: #131218;
+}
+body.header_black #header::after {
+	background: #35343a;
+}
+body.header_black #header h1 a {
+	background-image: url(https://cdn2.hubspot.net/hubfs/4570750/inAIR/img/web/common/inAIR_white.svg);
+}
+body.header_black #header .question {
+	border-left: 1px solid #35343a;
+	border-right: 1px solid #35343a;
+}
+body.header_black #header .question a {
+	color: #fff;
+}
+body.header_black #header .question a strong::before {
+	color: #fff;
+}
+body.header_black #header .question a strong::after {
+	color: #fff;
+}
+body.header_black #header #gnb li.hs-menu-depth-1 > a {
+	color: #fff;
+}
+body.header_black #header #gnb li.hs-menu-depth-1 > a strong::before {
+	background: #fff;
+}
+body.header_black #header #gnb li.hs-menu-depth-1 > a strong::after {
+	background: #fff;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper > ul > li dl dt {
+	color: #fff;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper > ul > li dl dt::before {
+	background: #fff;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper > ul > li dl dt::after {
+	background: #fff;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper > ul > li dl dd {
+	color: rgba(255, 255, 255, 0.7);
+}
+body.header_black #header #gnb .hs-menu-children-wrapper .more dt {
+	color: #fff;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper .more dd ul li {
+	border-top: 1px solid #fff;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper .more dd ul li a {
+	color: #fff;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper .more dd ul li a::before {
+	border: 1px solid #fff;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper .more dd ul li a::after {
+	color: #fff;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper .more.no_list dd p {
+	color: #fff;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper .more.no_list dd .link_area::before {
+	background: rgba(255, 255, 255, 0.3);
+}
+body.header_black #header #gnb .hs-menu-children-wrapper .more.no_list dd .link_area span {
+	color: #fff;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper .more.no_list dd .link_area span::after {
+	color: #fff;
+	border: 1px solid #fff;
+}
+body.header_black #header.open {
+	border-bottom: 1px solid #35343a;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper > ul > li a:hover dl dt,
+body.header_black #header #gnb .hs-menu-children-wrapper > ul > li.current a dl dt {
+	color: #fff;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper > ul > li a:hover dl dt::before,
+body.header_black #header #gnb .hs-menu-children-wrapper > ul > li.current a dl dt::before {
+	background: #fff;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper .more dd ul li a:hover {
+	color: #fff;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper .more dd ul li a:hover::before {
+	background: #fff;
+}
+body.header_black #header #gnb .hs-menu-children-wrapper .more dd ul li a:hover::after {
+	color: #131218;
+}
+body.header_black #header .bg {
+	background: #1e1d23;
+	border-bottom: 1px solid #131218;
+}
+body.header_black #header .bg::after {
+	background: #222126;
+}
+.slick-track {
+	background-color: inherit;
+}
+
+#container {
+	padding-top: 0px;
+}
+.module_top {
+	width: 100%;
+}
+.module_top .mdl_top_content {
+	display: block;
+	width: 90%;
+	max-width: 1080px;
+	margin-left: auto;
+	margin-right: auto;
+	text-align: center;
+}
+.module_top .header-bg-area {
+	width: 100%;
+	margin-left: auto;
+	margin-right: auto;
+	text-align: center;
+	position: relative;
+}
+
+.module_top .header-bg-area .text-area {
+	width: 100%;
+	margin-left: auto;
+	margin-right: auto;
+	padding-top: 58px;
+	position: relative;
+}
+.module_top .header-bg-area .text-area .expert_logo {
+	position: absolute;
+	top: 30px;
+	left: 2rem;
+	width: 133px;
+	height: 35px;
+}
+.module_top .header-bg-area .text-area .expert_logo span {
+	display: block;
+	width: 100%;
+	height: 100%;
+	background-size: 100% 100%;
+	background-repeat: no-repeat;
+	background-position: left top;
+	overflow: hidden;
+	text-indent: -9999em;
+}
+.module_top .header-bg-area .text-area .h1 {
+	position: absolute;
+	right: 0px;
+	bottom: 2rem;
+	font-size: 2.9rem;
+	font-weight: 700;
+	font-family: "NotoSanskr_Bold";
+	line-height: 1.2;
+	width: 400px;
+}
+.module_top .header-bg-area .text-area .h1 .time {
+	margin-top: 15px;
+	padding-left: 5px;
+	font-size: 1.1rem;
+	font-weight: 300;
+	font-family: "NotoSanskr_Medium";
+	line-height: 1.2;
+}
+
+.module_01 {
+	width: 100%;
+	overflow: hidden;
+}
+.mdl_01_top {
+	position: relative;
+	background: #111;
+	/*    height: 140vh;*/
+	height: 140vh;
+	padding-top: 122px;
+	background-size: cover;
+	background-repeat: no-repeat;
+}
+.back_01_area {
+	background-image: url(https://cdn2.hubspot.net/hubfs/4570750/inAIR/img/web/sub/06_seminar/hrev/top-back-01.jpg);
+}
+.mdl_01_top:before {
+	content: "";
+	width: 100%;
+	height: 140vh;
+	background: rgba(0, 0, 0, 0.7);
+	display: block;
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	right: 0;
+	z-index: 1;
+}
+
+/* main 콘텐츠 영역 S */
+.main_module_wrap .mdl_01_content {
+	width: 100%;
+	/*	background-color:#001a53;*/
+	/* background-image: url(/2024_programbook/img/main_bg.jpg); */
+}
+.mdl_01_content .real-cont {
+	position: relative;
+	z-index: 10;
+}
+.mdl_01_content .list-area {
+	width: 90%;
+	max-width: 1080px;
+	margin-left: auto;
+	margin-right: auto;
+}
+.mdl_01_content .list-area .main_movie_area.back-img-01 {
+	/*    background-image: url("/2020_HR_Yeongnam/img/main_movie_img.jpg?233");*/
+}
+.mdl_01_content .list-area .main_movie_area.back-img-01 {
+	/*    background-image: url("/2020_HR_Yeongnam/img/main_movie_img.jpg?233");*/
+	margin-bottom: 4rem;
+}
+.mdl_01_content .list-area .main_movie_area {
+	overflow: hidden;
+	position: relative;
+	z-index: 10;
+	width: 100%;
+	max-width: 1080px;
+	margin-left: auto;
+	margin-right: auto;
+	height: 27.965rem;
+	background-size: cover;
+	/*    margin-bottom: 8rem;*/
+	/*	background-color:#000;*/
+	background-position: center bottom;
+}
+.mdl_01_content .list-area .main_movie_area video {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50.01%);
+	width: 100%;
+}
+
+.module_01 .mdl_01_content {
+	/*	padding-top: 2rem;*/
+	padding-top: 0;
+	padding-bottom: 40px;
+}
+
+.mdl_01_content .top-banner {
+	overflow: hidden;
+	position: relative;
+	z-index: 10;
+	width: 90%;
+	max-width: 1080px;
+	margin-left: auto;
+	margin-right: auto;
+	height: 25rem;
+	background-size: cover;
+	margin-bottom: 4rem;
+	background-position: center bottom;
+}
+.mdl_01_content .pattern-01 {
+	background-image: url(https://cdn2.hubspot.net/hubfs/4570750/inAIR/img/web/sub/06_seminar/hrev/pattern-01.png);
+}
+.mdl_01_content .pattern-02 {
+	background-image: url(https://cdn2.hubspot.net/hubfs/4570750/inAIR/img/web/sub/06_seminar/hrev/top-img-02.jpg);
+}
+.mdl_01_content .pattern-03 {
+	background-image: url(https://cdn2.hubspot.net/hubfs/4570750/inAIR/img/web/sub/06_seminar/hrev/top-img-03.jpg);
+}
+.mdl_01_content .pattern-04 {
+	background-image: url(https://cdn2.hubspot.net/hubfs/4570750/inAIR/img/web/sub/06_seminar/hrev/top-img-04.jpg);
+}
+.mdl_01_content .pattern-05 {
+	background-image: url(https://cdn2.hubspot.net/hubfs/4570750/inAIR/img/web/sub/06_seminar/hrev/top-img-05.jpg);
+}
+.mdl_01_content .top-banner .img-box {
+	position: absolute;
+	left: 3rem;
+	right: 3rem;
+	bottom: 2rem;
+	overflow: hidden;
+}
+.mdl_01_content .top-banner .img-box p {
+	color: #ddd;
+	float: left;
+	line-height: 1.8;
+}
+.mdl_01_content .top-banner .img-box a {
+	float: right;
+	width: 12rem;
+	height: 3rem;
+	background: #5f80ff;
+	text-align: center;
+	color: #fff;
+	font-weight: 700;
+	font-family: "NotoSanskr_Bold";
+	line-height: 3rem;
+	font-size: 1.15rem;
+}
+h3.mdl_01_h3 {
+	font-size: 2rem;
+	color: #111;
+	text-align: center;
+	font-weight: 700;
+	font-family: "NotoSanskr_Bold";
+	margin-bottom: 2rem;
+	line-height: 1.4;
+}
+
+/* 2번째 모듈 추천*/
+.client-slide {
+	position: relative;
+	z-index: 10;
+	background: #222;
+	padding: 6rem 0;
+}
+.client-slide .client-area {
+	width: 90%;
+	max-width: 1080px;
+	margin-left: auto;
+	margin-right: auto;
+	text-align: center;
+}
+.client-slide .client-area h3 {
+	font-size: 2rem;
+	color: #fff;
+	margin-bottom: 4rem;
+	font-weight: 700;
+	font-family: "NotoSanskr_Bold";
+}
+.swiper-container {
+	margin: 0 auto;
+	position: relative;
+	overflow: hidden;
+	list-style: none;
+	padding: 0;
+	z-index: 1;
+}
+.swiper-wrapper {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	z-index: 1;
+	display: -webkit-box;
+	display: -webkit-flex;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-transition-property: -webkit-transform;
+	transition-property: -webkit-transform;
+	-o-transition-property: transform;
+	transition-property: transform;
+	transition-property: transform, -webkit-transform;
+	-webkit-box-sizing: content-box;
+	box-sizing: content-box;
+}
+/*.swiper-container-android .swiper-slide, .swiper-wrapper {*/
+/*    -webkit-transform: translate3d(0px,0,0);*/
+/*    transform: translate3d(0px,0,0);*/
+/*}*/
+.swiper-slide {
+	-webkit-flex-shrink: 0;
+	-ms-flex-negative: 0;
+	flex-shrink: 0;
+	width: 100%;
+	height: 100%;
+	position: relative;
+	-webkit-transition-property: -webkit-transform;
+	transition-property: -webkit-transform;
+	-o-transition-property: transform;
+	transition-property: transform;
+	transition-property: transform, -webkit-transform;
+}
+.client-slide .client-area p {
+	width: 80%;
+	margin: 0 auto;
+	color: #eee;
+	font-size: 1.25rem;
+	line-height: 1.6;
+}
+.client-slide .client-area span.name {
+	display: block;
+	margin-top: 1.5rem;
+	padding-top: 1.75rem;
+	position: relative;
+	color: #fff;
+	font-weight: 700;
+	font-family: "NotoSanskr_Bold";
+	padding-bottom: 3rem;
+	font-size: 1.25rem;
+}
+.client-slide .client-area span.name:after {
+	content: "";
+	width: 2rem;
+	height: 1px;
+	background: #666;
+	display: block;
+	position: absolute;
+	left: 50%;
+	top: 0;
+	margin-left: -1rem;
+}
+
+/* session */
+.session_list {
+	position: relative;
+	z-index: 10;
+	background: #f7f7f7;
+	padding: 3rem 0;
+}
+.session_list .session-area {
+	width: 100%;
+	max-width: 1080px;
+	margin-left: auto;
+	margin-right: auto;
+	text-align: center;
+}
+.session_list .session-area h3 {
+	font-size: 2rem;
+	color: #111;
+	text-align: center;
+	font-weight: 700;
+	font-family: "NotoSanskr_Bold";
+	margin-bottom: 2rem;
+	line-height: 1.4;
+}
+
+.session-area .lecture_area {
+	max-width: 1080px;
+	position: relative;
+	margin: 35px auto 0;
+	text-align: center;
+}
+.session-area .lecture_item_box {
+	max-height: 1090px;
+	overflow: hidden;
+}
+.session-area .lecture_item {
+	display: inline-block;
+	max-width: 328px;
+	vertical-align: top;
+	background-color: #fff;
+	margin: 15px 13px;
+	border: 1px solid #d9dee1;
+	-webkit-transition: all 0.3s ease;
+	transition: all 0.3s ease;
+}
+.session-area .lecture_item > a {
+	display: block;
+}
+.session-area .lecture_item img {
+	width: 100%;
+}
+.session-area .lecture_cnt_box {
+	display: table;
+	height: 280px;
+	padding: 0 30px;
+}
+.session-area .lecture_cnt {
+	text-align: left;
+	display: table-cell;
+	vertical-align: middle;
+}
+.session-area .lecture_tag {
+	font-size: 13px;
+	color: #5f80ff;
+}
+.session-area .lecture_tag li {
+	display: inline-block;
+}
+.session-area .lecture_info,
+.session-area .lecture_title {
+	color: #000;
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	text-overflow: ellipsis;
+}
+.session-area .lecture_title {
+	/*    font-family: NanumBarunGothicRegular;*/
+	font-family: "NotoSanskr_Medium";
+	font-size: 18px;
+	line-height: 28px;
+	margin: 13px 0 11px;
+	max-height: 56px;
+	-webkit-line-clamp: 2;
+}
+.session-area .lecture_info {
+	font-family: "NotoSanskr_Medium";
+	font-size: 14px;
+	line-height: 26px;
+	max-height: 75px;
+	-webkit-line-clamp: 3;
+	word-break: break-all;
+	word-break: break-word;
+}
+.session-area .lecture_speaker {
+	font-size: 13px;
+	color: #aaa;
+	margin-top: 23px;
+}
+.session-area .btn_link {
+	display: inline-block;
+	/*    width:90%;*/
+	width: 250px;
+	max-width: 250px;
+	height: 60px;
+	border: 2px solid #6987f7;
+	line-height: 60px;
+	font-size: 15px;
+	color: #5f80ff;
+	font-weight: 700;
+	box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	-webkit-transition: all 0.3s ease;
+	transition: all 0.3s ease;
+}
+.session-area .btn_link.lecture {
+	margin-top: 57px;
+}
+.session-area .lecture_tag li.no1 {
+	color: #c94c3a;
+}
+.session-area .lecture_tag li.no2 {
+	color: #eeb300;
+}
+.session-area .lecture_tag li.no3 {
+	color: #26bfc2;
+}
+.session-area .lecture_tag li.no4 {
+	color: #4a4a4a;
+}
+.btn_link.lecture:hover {
+	border: 2px solid #6987f7;
+	background-color: #6987f7;
+	color: #fff;
+}
+
+/* footer */
+#footer {
+	/* position: relative;
+	padding: 100px 0 75px;
+	background: #38383c; */
+}
+#footer .footer_in {
+	position: relative;
+	max-width: 1080px;
+	margin: 0 auto;
+}
+#footer .footer_top {
+	overflow: hidden;
+	width: 100%;
+}
+#footer .footer_top .tel_area {
+	float: left;
+}
+#footer .footer_top .tel_area .logo {
+	display: block;
+	width: 106px;
+	height: 30px;
+	background: url(/2020_HR_Yeongnam/img/logo_expert.png) no-repeat 50% 50%;
+}
+#footer .footer_top .tel_area p {
+	margin-top: 42px;
+	font-family: "NanumSquareL";
+	font-size: 22px;
+	color: #fff;
+	line-height: 1.6;
+}
+#footer .footer_top .tel_area p strong {
+	border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+#footer .footer_top .tel_area dl.tech {
+	margin-top: 30px;
+}
+#footer .footer_top .tel_area dl.tech dt::before {
+	display: inline-block;
+	content: "\e852";
+	font-family: "Linearicons-Free";
+	font-size: 13px;
+	margin-right: 6px;
+	vertical-align: middle;
+}
+#footer .footer_top .tel_area dl dt {
+	font-size: 12px;
+	color: #a7a1ff;
+}
+#footer .footer_top .tel_area dl dd {
+	margin-top: 15px;
+	color: #fff;
+}
+#footer .footer_top .tel_area dl.tech dd a {
+	font-family: "NanumSquareL";
+	font-size: 1.25rem;
+	color: #fff;
+}
+#footer .footer_bottom {
+	position: relative;
+	width: 100%;
+	margin-top: 80px;
+	text-align: right;
+}
+#footer .footer_bottom .copyright {
+	position: absolute;
+	left: 0;
+	top: 10px;
+	font-family: "NotoSanskr_Demilight";
+	font-size: 12px;
+	color: rgba(255, 255, 255, 0.25);
+}
+#footer .footer_bottom .link_area ul.link {
+	display: inline-block;
+}
+#footer .footer_bottom .link_area ul.link li {
+	display: inline-block;
+	position: relative;
+	padding: 0 15px;
+}
+#footer .footer_bottom .link_area ul.link li a {
+	font-family: "NotoSanskr_Medium";
+	font-size: 12px;
+	color: #fff;
+	vertical-align: middle;
+}
+#footer .footer_bottom .family_site {
+	display: inline-block;
+	position: relative;
+	vertical-align: middle;
+}
+#footer .footer_bottom .family_site > a {
+	display: block;
+	position: relative;
+	z-index: 10;
+	width: 160px;
+	height: 29px;
+	padding-left: 19px;
+	font-family: "NotoSanskr_Medium";
+	font-size: 12px;
+	color: #fff;
+	text-align: left;
+	line-height: 27px;
+	background: #38383c;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	transition: all 0.2s;
+}
+#footer .footer_bottom .family_site ul {
+	display: none;
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	padding: 15px 18px;
+	margin-bottom: 29px;
+	opacity: 0;
+	background: #1f1f20;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-bottom: 0;
+}
+#footer .footer_bottom .family_site ul li:first-child {
+	margin-top: 0;
+}
+#footer .footer_bottom .family_site ul li {
+	margin-top: 11px;
+	line-height: 1;
+	text-align: left;
+}
+#footer .footer_bottom .family_site ul li a {
+	display: block;
+	position: relative;
+	padding: 3px 0;
+	font-family: "NotoSanskr_Medium";
+	font-size: 12px;
+	color: #fff;
+	transition: all 0.2s;
+}
+
+/* 사이즈별 반응형 미디어 쿼리 @media S */
+
+@media (min-width: 1023px) {
+	#header .header_in {
+		position: relative;
+		z-index: 10;
+		width: 100%;
+		max-width: 1080px;
+		margin: 32px auto;
+	}
+	#header {
+		overflow: hidden;
+	}
+	#m_gnb {
+		display: none;
+	}
+	#container,
+	.body-container-wrapper {
+		padding-top: 0px;
+	}
+}
+@media (max-width: 1080px) {
+	.module_top .mdl_top_content {
+		width: 100%;
+	}
+}
+@media (max-width: 1023px) {
+	.session-area .lecture_item_box {
+		max-height: 980px;
+	}
+	#footer {
+		padding: 2.6rem 5.8% 4.17rem;
+	}
+	#footer .footer_bottom {
+		margin-top: 1.5625rem;
+		text-align: left;
+	}
+	#footer .footer_bottom .copyright {
+		position: static;
+		font-size: 0.8rem;
+		line-height: 1.7;
+	}
+	#footer .footer_bottom .link_area {
+		margin-top: 1.5625rem;
+	}
+	#footer .footer_bottom .link_area ul.link li:first-child {
+		padding: 0 10px 0 0;
+	}
+	#footer .footer_bottom .link_area ul.link li {
+		padding: 0 10px;
+	}
+	#footer .footer_bottom .link_area ul.link li a {
+		font-size: 0.83rem;
+	}
+	#footer .footer_top .tel_area .logo,
+	#footer .footer_top .tel_area p,
+	#footer .footer_top .menu_area,
+	#footer .footer_bottom .family_site {
+		display: none;
+	}
+	.top_nav.fixed ul {
+		padding-right: 0;
+	}
+}
+@media (min-width: 769px) and (max-width: 1200px) {
+	#container .inner,
+	.inner {
+		max-width: inherit;
+		padding: 0 5.8%;
+	}
+}
+@media (min-width: 769px) and (max-width: 1023px) {
+	.footer_banner dl dd.info,
+	.footer_banner dl dd.info li {
+		font-family: "NotoSanskr_Regular";
+	}
+	.module_top .header-bg-area .back_01_front_text .text-area .h1 {
+		position: absolute;
+		right: 0px;
+		top: 148px !important;
+		font-size: 2rem;
+		font-weight: 700;
+		font-family: "NotoSanskr_Bold";
+		line-height: 1.2;
+		width: 250px !important;
+	}
+}
+@media (max-width: 768px) {
+	html {
+		font-size: 12px !important;
+	}
+	#container,
+	.body-container-wrapper {
+		padding-top: 0px;
+	}
+
+	.mdl_01_top {
+		padding-top: 22rem;
+	}
+	.mdl_01_top .top_nav {
+		top: 4rem;
+	}
+	.module_01 .top_nav ul {
+		display: block;
+		justify-content: space-between;
+	}
+	.module_01 .top_nav ul li {
+		float: none;
+		display: block;
+		margin-bottom: 1.5rem;
+	}
+	.module_01 .top_nav ul li a {
+		font-size: 1.75rem;
+	}
+	.top_nav.fixed div.mobile_menu_area {
+		display: block;
+	}
+	.mdl_01_top .top_nav.fixed > ul {
+		display: none;
+	}
+	.top_nav.fixed ul {
+		display: none;
+		padding-top: 2rem;
+	}
+
+	.module_01 .text-area h1 {
+		font-size: 2.5rem;
+	}
+	.mdl_01_content .top-banner {
+		height: 32rem;
+	}
+	.mdl_01_content .top-banner .img-box {
+		left: 2rem;
+		right: 2rem;
+	}
+	.mdl_01_content .top-banner .img-box p {
+		float: none;
+		font-size: 1.15rem;
+		margin-bottom: 1rem;
+	}
+	.m-none {
+		display: none;
+	}
+	.mdl_01_content .top-banner .img-box a {
+		float: none;
+		width: 100%;
+	}
+	.client-slide .client-area p {
+		width: 90%;
+	}
+	.swiper-button-next,
+	.swiper-button-prev {
+		display: none;
+	}
+	.session-area .lecture_area {
+		max-width: 100%;
+		margin: 30px auto 0;
+		/*		text-align: left;*/
+		overflow-y: hidden;
+	}
+	.session-area .lecture_item_box {
+		max-height: 408px;
+	}
+	.session-area .lecture_item {
+		max-width: 283px;
+		margin: 0 8px 5px;
+	}
+	.session-area .lecture_cnt_box {
+		height: 240px;
+		padding: 0 20px;
+	}
+	.session-area .lecture_tag {
+		font-size: 12px;
+	}
+	.session-area .lecture_title {
+		font-size: 15px;
+		line-height: 24px;
+		max-height: 48px;
+		margin: 9px 0 12px;
+	}
+	.session-area .lecture_info {
+		max-height: 64px;
+		font-size: 13px;
+		line-height: 22px;
+	}
+	.session-area .lecture_speaker {
+		font-size: 12px;
+		margin-top: 17px;
+	}
+	.lecture_item_box .slick-list .slick-track {
+		background-color: inherit;
+	}
+	.session-area .btn_link {
+		width: 285px;
+		height: 48px;
+		line-height: 48px;
+		font-size: 14px;
+		border: none;
+		color: #fff;
+		background-color: #6987f7;
+	}
+	.session-area .btn_link.lecture {
+		margin-top: 30px;
+	}
+	#footer {
+		padding: 2.6rem 6.5% 4.17rem;
+	}
+}
+@media (min-width: 769px) and (max-width: 1023px) {
+	.module_top .header-bg-area .text-area .expert_logo {
+		position: absolute;
+		top: 30px;
+		left: 2rem;
+		width: 120px;
+		height: 32px;
+	}
+	.module_top .header-bg-area .text-area .h1 {
+		position: absolute;
+		right: 2rem;
+		bottom: 2rem;
+		font-size: 2.5rem;
+		font-weight: 700;
+		font-family: "NotoSanskr_Bold";
+		line-height: 1.2;
+		width: 400px;
+		text-align: right;
+	}
+}
+@media (min-width: 501px) and (max-width: 768px) {
+	.module_top .header-bg-area .text-area .expert_logo {
+		position: absolute;
+		top: 30px;
+		left: 2rem;
+		width: 80px;
+		height: 21px;
+	}
+	.module_top .header-bg-area .text-area .h1 {
+		position: absolute;
+		right: 2rem;
+		bottom: 2rem;
+		font-size: 2rem;
+		font-weight: 700;
+		font-family: "NotoSanskr_Bold";
+		line-height: 1.2;
+		width: 400px;
+		text-align: right;
+	}
+}
+@media (max-width: 500px) {
+	.module_top .header-bg-area .text-area .expert_logo {
+		position: absolute;
+		top: 10px;
+		left: 2rem;
+		width: 80px;
+		height: 21px;
+	}
+	.module_top .header-bg-area .text-area .h1 {
+		position: absolute;
+		right: 2rem;
+		bottom: 1.2rem;
+		font-size: 1.5rem;
+		font-weight: 700;
+		font-family: "NotoSanskr_Bold";
+		line-height: 1.2;
+		width: 400px;
+		text-align: right;
+	}
+}
+/* 사이즈별 반응형 미디어 쿼리 @media E */
