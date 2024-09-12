@@ -12,7 +12,7 @@
 ## 실행
 
 npm run dev   
-npm run dev -- --port 5141 => port5141으로 로컬실행
+npm run dev -- --port 5241 => port5241으로 로컬실행
 * API쪽 CORS 확인필요 => localhost:5141/ 열려있음
 
 ## 빌드
