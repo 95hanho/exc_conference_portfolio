@@ -1,8 +1,21 @@
-# React + Vite
+# 사용설명서
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 기본 세팅 
 
-Currently, two official plugins are available:
+> nodejs 설치
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+> 패키지 파일들 설치
+> - cd ./프로젝트명
+>
+> - npm install
+
+## 실행
+
+npm run dev   
+npm run dev -- --port 5241 => port5241으로 로컬실행
+* API쪽 CORS 확인필요 => localhost:5141/ 열려있음
+
+## 빌드
+
+npm run build
+후에 '/dist'의 파일들 'conference.exc.co.kr'에 복사/덮어쓰기    
