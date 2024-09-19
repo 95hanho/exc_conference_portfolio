@@ -18,7 +18,6 @@ export default function Admin({ code, formAddObj, set_formAddObj, change_formAdd
 		});
 	};
 	const setConferenceAdmin_before = () => {
-		console.log(adminObj);
 		setConferenceAdmin(adminObj).then(({ data }) => {
 			console.log(data);
 		});

@@ -10,12 +10,6 @@ import Admin from "../components/Admin";
 export default function Conference() {
 	const { cName } = useParams();
 	const navigate = useNavigate();
-	console.log(cName);
-
-	const location = useLocation();
-	useEffect(() => {
-		console.log(location.pathname);
-	}, [location.pathname]);
 
 	const [conferenceInfo, set_conferenceInfo] = useState({});
 
@@ -43,7 +37,6 @@ export default function Conference() {
 
 	useEffect(() => {
 		getConference(cName).then(({ data }) => {
-			console.log(data, data.data);
 			if (data.data) set_conferenceInfo(data.data);
 			else navigate("/notPage", { replace: true });
 		});

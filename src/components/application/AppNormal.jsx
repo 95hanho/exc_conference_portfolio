@@ -174,7 +174,6 @@ export default function AppNormal({ formAddObj, conferenceInfo }) {
 		// console.log(scheduleFieldList);
 		const fEle = document.messageForm;
 		const scrAndFocus = (target, ment) => {
-			console.log(target);
 			alert(ment);
 			window.scrollTo({
 				top: ui.scrollTop(target),
@@ -187,7 +186,6 @@ export default function AppNormal({ formAddObj, conferenceInfo }) {
 			const target = fEle[key];
 			if (!target) return true;
 			if (!obj[key] || (reg && !reg.test(obj[key]))) {
-				console.log(key, obj[key], target);
 				scrAndFocus(target, ment);
 				return false;
 			} else return true;
@@ -217,7 +215,7 @@ export default function AppNormal({ formAddObj, conferenceInfo }) {
 				scrAndFocus(fEle["sido"], "'지역 시, 도'를 선택해주세요.");
 				return;
 			}
-			if (managerRegionObj.sido === "서울특별시" || managerRegionObj.sido === "경기도") {
+			if (conferenceInfo.sigu_area_info.some((v) => v.parent_code == managerRegionObj.sido)) {
 				if (!managerRegionObj.sigungu) {
 					scrAndFocus(fEle["sigungu"], "'지역 시, 구'를 선택해주세요.");
 					return;
@@ -307,7 +305,6 @@ export default function AppNormal({ formAddObj, conferenceInfo }) {
 		/*  */
 		if (!form_check("privacy_check", " 개인정보 수집, 이용 동의'를 해주세요.")) return;
 
-		console.log("성공!!");
 		// 성공 시 파라미터값 세팅
 		let submitObj = {
 			...appInfo,
@@ -346,17 +343,14 @@ export default function AppNormal({ formAddObj, conferenceInfo }) {
 		if (etcs.length > 0) submitObj.etcs = etcs;
 		// 파일 없을 시 보내지않기
 		if (!submitObj.c2pi_sauplicense1) delete submitObj.c2pi_sauplicense1;
-		console.log(submitObj);
 		const confirmCheck = confirm("신청완료 하시겠습니까??");
 		if (confirmCheck)
 			applyConference(submitObj)
 				.then(({ data }) => {
-					console.log(data);
 					alert("신청 완료되었습니다.\n감사합니다.");
 					location.reload();
 				})
 				.catch((res) => {
-					console.log(res);
 					if (res.data.msg) {
 						alert(res.data.msg + `\n하단 문의처에 문의해주세요.`);
 					}
@@ -531,27 +525,50 @@ export default function AppNormal({ formAddObj, conferenceInfo }) {
 														placeholder="지역"
 													>
 														<option value="">--- 시,도 선택 ---</option>
-														<option value="강원도">강원도</option>
-														<option value="경기도">경기도</option>
+														{conferenceInfo.sido_area_info &&
+															conferenceInfo.sido_area_info.map((v) => {
+																return (
+																	<option key={"sido_area_info" + v.code} value={v.code}>
+																		{v.name}
+																	</option>
+																);
+															})}
 														{/* <option value="<%=arrSidoCode(0,g)%>"<%if arrSidoCode(0,g)=me_sido_code then%> selected<%end if%>><%=arrSidoCode(1,g)%></option> */}
 													</select>
-													<span className="gap"></span>
-													<select
-														name="sigungu"
-														id="slt_sigu_code"
-														value={managerRegionObj.sigungu}
-														onChange={(e) =>
-															set_managerRegionObj({
-																...managerRegionObj,
-																sigungu: e.target.value,
-															})
-														}
-														style={{ display: "block" }}
-														placeholder="지역의 시, 구"
-													>
-														<option value="">--- 시,구 선택 ---</option>
-														<option value="12321">12312</option>
-													</select>
+													{conferenceInfo.sigu_area_info.some(
+														(v) => v.parent_code == managerRegionObj.sido
+													) && (
+														<>
+															<span className="gap"></span>
+															<select
+																name="sigungu"
+																id="slt_sigu_code"
+																value={managerRegionObj.sigungu}
+																onChange={(e) =>
+																	set_managerRegionObj({
+																		...managerRegionObj,
+																		sigungu: e.target.value,
+																	})
+																}
+																style={{ display: "block" }}
+																placeholder="지역의 시, 구"
+															>
+																<option value="">--- 시,구 선택 ---</option>
+																{conferenceInfo.sigu_area_info &&
+																	conferenceInfo.sigu_area_info.map((v) => {
+																		if (v.parent_code == managerRegionObj.sido)
+																			return (
+																				<option
+																					key={"sigu_area_info" + v.code}
+																					value={v.code}
+																				>
+																					{v.name}
+																				</option>
+																			);
+																	})}
+															</select>
+														</>
+													)}
 												</div>
 											</td>
 										</tr>
