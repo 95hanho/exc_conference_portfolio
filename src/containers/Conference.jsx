@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import NotPage from "../components/NotPage";
 import AppNormal from "../components/application/AppNormal";
 import NoticeNormal from "../components/notice/NoticeNormal";
