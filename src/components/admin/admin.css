@@ -1,0 +1,43 @@
+/* Conference */
+.admin-set {
+	padding: 10px 20px 100px 20px;
+	background-color: #eee;
+}
+.admin-set > div {
+	padding-top: 5px;
+}
+.admin-set .gap {
+	width: 10px;
+	text-align: center;
+	display: inline-block;
+}
+.admin-set h4 {
+	padding: 5px 0;
+}
+.admin-set .form-check-label {
+	line-height: 22px;
+	font-weight: bold;
+}
+.admin-set .set-compo {
+	display: flex;
+	flex-wrap: wrap;
+}
+.admin-set .set-compo.common > section {
+	padding: 5px;
+	width: 33%;
+}
+.admin-set .set-compo > section {
+	padding: 5px;
+	width: 50%;
+}
+.admin-set .admin-btn-wrap {
+	position: fixed;
+	z-index: 2;
+	width: 100%;
+	left: 0;
+	bottom: 0;
+	border-top: 1px solid #666;
+	padding: 20px;
+	background-color: #fff;
+	text-align: right;
+}

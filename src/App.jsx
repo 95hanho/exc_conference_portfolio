@@ -4,6 +4,8 @@ import { AxiosInterceptor } from "./hooks/AxiosInterceptor.jsx";
 import AllLoding from "./components/AllLoding.jsx";
 import Conference from "./containers/Conference.jsx";
 import NotPage from "./components/NotPage.jsx";
+import { ConferenceProvider } from "./context/ConferenceProvider.jsx";
+import { ApplyInfoProvider } from "./context/ApplyInfoProvider.jsx";
 
 const Change_router = () => {
 	const location = useLocation();
@@ -19,7 +21,16 @@ function App() {
 						<Change_router />
 						<Routes>
 							<Route path="/notPage" element={<NotPage />} />
-							<Route path="/:cName" element={<Conference />} />
+							<Route
+								path="/:cName"
+								element={
+									<ConferenceProvider>
+										<ApplyInfoProvider>
+											<Conference />
+										</ApplyInfoProvider>
+									</ConferenceProvider>
+								}
+							/>
 							<Route path="/*" element={<NotPage />} />
 						</Routes>
 					</AxiosInterceptor>

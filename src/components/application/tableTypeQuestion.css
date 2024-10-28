@@ -1,0 +1,24 @@
+.schedule-field .schedule-table {
+	font-size: 18px;
+}
+.schedule-field .schedule-table .tag {
+	color: #fff;
+	padding: 3px 5px;
+	border-radius: 8px;
+	margin-right: 2px;
+}
+.schedule-field .schedule-table .tag.purple {
+	background-color: rgb(160, 77, 216);
+}
+.schedule-field .schedule-table .depth1 {
+	font-size: 1.1em;
+	font-weight: bold;
+}
+.schedule-field .schedule-table .depth2 {
+	font-size: 0.9em;
+	font-weight: bold;
+}
+.schedule-field .schedule-table .depth3 {
+	font-size: 0.8em;
+	font-weight: bold;
+}

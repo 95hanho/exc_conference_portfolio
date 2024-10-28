@@ -223,7 +223,6 @@
 }
 .application-area .form_table td input::-webkit-input-placeholder {
 	font-size: 18px;
-	weight: 700;
 	color: #fff;
 }
 .application-area .form_table td input[size="6"] {
@@ -1186,4 +1185,10 @@
 	.application-area .form_table .schedule-field td ul li {
 		padding: 0 10px;
 	}
+}
+
+/* ================================================== */
+#appMain .ph-label {
+	color: #aaa;
+	font-size: 13px;
 }

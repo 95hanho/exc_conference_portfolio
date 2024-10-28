@@ -1,5 +1,6 @@
-main {
-	background: center center/cover no-repeat;
+.notice-img {
+	background-position: center 0;
+	background-repeat: no-repeat;
 }
 /* AllLoding */
 .loding-wrap {
@@ -21,16 +22,4 @@ main {
 	justify-content: center;
 	/* flex-wrap: nowrap; */
 	text-align: center;
-}
-/* Conference */
-.admin-set {
-	padding: 10px 20px;
-}
-.admin-set > div {
-	padding-top: 5px;
-}
-.admin-set .gap {
-	width: 10px;
-	text-align: center;
-	display: inline-block;
 }

@@ -49,11 +49,12 @@
 	border-bottom: 1px solid #d7d7d7;
 	padding-top: 8px;
 	padding-bottom: 4px;
-	background: url("/2024_programbook/img/bullet_tel.png") 0 0 no-repeat;
+	background: url("/template/img/bullet_tel.png") 0 0 no-repeat;
 	padding-left: 32px;
 }
-#footer span.link em {
+#footer span.link span {
 	color: #fc6170;
+	margin-right: 10px;
 }
 #footer span.link a {
 	color: #fff;
