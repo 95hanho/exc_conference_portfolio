@@ -46,11 +46,12 @@ const AddCommon = () => {
 };
 // 2택1 라디오버튼
 const TwoRadio = () => {
-	const { change_conference_addition_input_info, conference_addListCheck, get_addJson, change_cInfo_addJson } =
-		useContext(ConferenceContext);
-
-	const jsonData = get_addJson("twoRadio") || [];
-	const set_jsonData = () => change_cInfo_addJson("twoRadio", jsonData);
+	const {
+		change_conference_addition_input_info,
+		conference_addListCheck,
+		twoRadio_json,
+		change_cInfo_twoRadio,
+	} = useContext(ConferenceContext);
 
 	return (
 		<section>
@@ -67,7 +68,7 @@ const TwoRadio = () => {
 					2택1
 				</label>
 			</div>
-			{conference_addListCheck("twoRadio") && (
+			{twoRadio_json && (
 				<>
 					<div className="row">
 						<div className="col-md-12">
@@ -77,10 +78,10 @@ const TwoRadio = () => {
 									className="form-control fs-15px"
 									id="floatingInput"
 									placeholder="name@example.com"
-									value={jsonData[0] || ""}
+									value={twoRadio_json[0] || ""}
 									onChange={(e) => {
-										jsonData[0] = e.target.value;
-										set_jsonData();
+										twoRadio_json[0] = e.target.value;
+										change_cInfo_twoRadio();
 									}}
 								/>
 								<label htmlFor="floatingInput" className="d-flex align-items-center fs-13px">
@@ -97,10 +98,10 @@ const TwoRadio = () => {
 									className="form-control fs-15px"
 									id="floatingInput"
 									placeholder="name@example.com"
-									value={jsonData[1] || ""}
+									value={twoRadio_json[1] || ""}
 									onChange={(e) => {
-										jsonData[1] = e.target.value;
-										set_jsonData();
+										twoRadio_json[1] = e.target.value;
+										change_cInfo_twoRadio();
 									}}
 								/>
 								<label htmlFor="floatingInput" className="d-flex align-items-center fs-13px">
@@ -115,13 +116,16 @@ const TwoRadio = () => {
 									className="form-control fs-15px"
 									id="floatingInputValue"
 									placeholder="name@example.com"
-									value={jsonData[2] || ""}
+									value={twoRadio_json[2] || ""}
 									onChange={(e) => {
-										jsonData[2] = e.target.value;
-										set_jsonData();
+										twoRadio_json[2] = e.target.value;
+										change_cInfo_twoRadio();
 									}}
 								/>
-								<label htmlFor="floatingInputValue" className="d-flex align-items-center fs-13px">
+								<label
+									htmlFor="floatingInputValue"
+									className="d-flex align-items-center fs-13px"
+								>
 									오른쪽
 								</label>
 							</form>
@@ -134,11 +138,12 @@ const TwoRadio = () => {
 };
 // 질문 후 2개중1개 radio 답변
 const AskNTwoText = () => {
-	const { conferenceInfo, change_conference_addition_input_info, conference_addListCheck, get_addJson, change_cInfo_addJson } =
-		useContext(ConferenceContext);
-
-	const jsonData = get_addJson("askNTwoText") || [];
-	const set_jsonData = () => change_cInfo_addJson("askNTwoText", jsonData);
+	const {
+		change_conference_addition_input_info,
+		conference_addListCheck,
+		askNTwoText_json,
+		change_cInfo_askNTwoText,
+	} = useContext(ConferenceContext);
 
 	return (
 		<section>
@@ -155,7 +160,7 @@ const AskNTwoText = () => {
 					질문과 2택1
 				</label>
 			</div>
-			{conference_addListCheck("askNTwoText") && (
+			{askNTwoText_json && (
 				<>
 					<div className="row">
 						<div className="col-md-12">
@@ -165,10 +170,10 @@ const AskNTwoText = () => {
 									className="form-control fs-15px"
 									id="floatingInput"
 									placeholder="name@example.com"
-									value={jsonData[0] || ""}
+									value={askNTwoText_json[0] || ""}
 									onChange={(e) => {
-										jsonData[0] = e.target.value;
-										set_jsonData();
+										askNTwoText_json[0] = e.target.value;
+										change_cInfo_askNTwoText();
 									}}
 								/>
 								<label htmlFor="floatingInput" className="d-flex align-items-center fs-13px">
@@ -185,10 +190,10 @@ const AskNTwoText = () => {
 									className="form-control fs-15px"
 									id="floatingInput"
 									placeholder="name@example.com"
-									value={jsonData[1] || ""}
+									value={askNTwoText_json[1] || ""}
 									onChange={(e) => {
-										jsonData[1] = e.target.value;
-										set_jsonData();
+										askNTwoText_json[1] = e.target.value;
+										change_cInfo_askNTwoText();
 									}}
 								/>
 								<label htmlFor="floatingInput" className="d-flex align-items-center fs-13px">
@@ -205,10 +210,10 @@ const AskNTwoText = () => {
 									className="form-control fs-15px"
 									id="floatingInput"
 									placeholder="name@example.com"
-									value={jsonData[2] || ""}
+									value={askNTwoText_json[2] || ""}
 									onChange={(e) => {
-										jsonData[2] = e.target.value;
-										set_jsonData();
+										askNTwoText_json[2] = e.target.value;
+										change_cInfo_askNTwoText();
 									}}
 								/>
 								<label htmlFor="floatingInput" className="d-flex align-items-center fs-13px">
@@ -223,13 +228,16 @@ const AskNTwoText = () => {
 									className="form-control fs-15px"
 									id="floatingInputValue"
 									placeholder="name@example.com"
-									value={jsonData[3] || ""}
+									value={askNTwoText_json[3] || ""}
 									onChange={(e) => {
-										jsonData[3] = e.target.value;
-										set_jsonData();
+										askNTwoText_json[3] = e.target.value;
+										change_cInfo_askNTwoText();
 									}}
 								/>
-								<label htmlFor="floatingInputValue" className="d-flex align-items-center fs-13px">
+								<label
+									htmlFor="floatingInputValue"
+									className="d-flex align-items-center fs-13px"
+								>
 									오른쪽
 								</label>
 							</form>
@@ -242,11 +250,12 @@ const AskNTwoText = () => {
 };
 // 추가 텍스트 지문
 const AddTextQuestion = () => {
-	const { conference_addListCheck, change_conference_addition_input_info, get_addJson, change_cInfo_addJson } =
-		useContext(ConferenceContext);
-
-	const jsonData = get_addJson("addTextQuestion") || [];
-	const set_jsonData = () => change_cInfo_addJson("askNTwoText", jsonData);
+	const {
+		conference_addListCheck,
+		change_conference_addition_input_info,
+		addTextQuestion_json,
+		change_cInfo_addTextQuestion,
+	} = useContext(ConferenceContext);
 
 	return (
 		<section>
@@ -263,7 +272,7 @@ const AddTextQuestion = () => {
 					추가 테스트 질문
 				</label>
 			</div>
-			{conference_addListCheck("addTextQuestion") && (
+			{addTextQuestion_json && (
 				<>
 					<div className="row">
 						<div className="col-md-12">
@@ -273,10 +282,10 @@ const AddTextQuestion = () => {
 									className="form-control fs-15px"
 									id="floatingInput"
 									placeholder="name@example.com"
-									value={jsonData[0] || ""}
+									value={addTextQuestion_json[0] || ""}
 									onChange={(e) => {
-										jsonData[0] = e.target.value;
-										set_jsonData();
+										addTextQuestion_json[0] = e.target.value;
+										change_cInfo_addTextQuestion();
 									}}
 								/>
 								<label htmlFor="floatingInput" className="d-flex align-items-center fs-13px">
@@ -293,10 +302,10 @@ const AddTextQuestion = () => {
 									className="form-control fs-15px"
 									id="floatingInput"
 									placeholder="name@example.com"
-									value={jsonData[1] || ""}
+									value={addTextQuestion_json[1] || ""}
 									onChange={(e) => {
-										jsonData[1] = e.target.value;
-										set_jsonData();
+										addTextQuestion_json[1] = e.target.value;
+										change_cInfo_addTextQuestion();
 									}}
 								/>
 								<label htmlFor="floatingInput" className="d-flex align-items-center fs-13px">
@@ -310,9 +319,10 @@ const AddTextQuestion = () => {
 		</section>
 	);
 };
-//
+// 리스트형 지문
 const ListTypeQuestion = () => {
-	const { conferenceInfo, change_set_conferenceInfo, change_conference_addition_input_info } = useContext(ConferenceContext);
+	const { conferenceInfo, change_set_conferenceInfo, change_conference_addition_input_info } =
+		useContext(ConferenceContext);
 
 	return (
 		<section>
@@ -332,9 +342,14 @@ const ListTypeQuestion = () => {
 		</section>
 	);
 };
-//
+// 테이블형 지문
 const TableTypeQuestion = () => {
-	const { conferenceInfo, change_set_conferenceInfo, change_conference_addition_input_info } = useContext(ConferenceContext);
+	const {
+		conferenceInfo,
+		change_conference_addition_input_info,
+		tableTypeQuestion_json,
+		change_cInfo_tableTypeQuestion,
+	} = useContext(ConferenceContext);
 
 	return (
 		<section>
@@ -351,6 +366,30 @@ const TableTypeQuestion = () => {
 					테이블형 질문
 				</label>
 			</div>
+			{tableTypeQuestion_json && (
+				<>
+					<div className="row">
+						<div className="col-md-12">
+							<div className="form-floating mb-3 mb-md-0">
+								<input
+									type="email"
+									className="form-control fs-15px"
+									id="floatingInput"
+									placeholder="name@example.com"
+									value={tableTypeQuestion_json?.text[0] || ""}
+									onChange={(e) => {
+										tableTypeQuestion_json.text[0] = e.target.value;
+										change_cInfo_tableTypeQuestion();
+									}}
+								/>
+								<label htmlFor="floatingInput" className="d-flex align-items-center fs-13px">
+									알람('XXX'를(을) 입력해주세요.)
+								</label>
+							</div>
+						</div>
+					</div>
+				</>
+			)}
 		</section>
 	);
 };
@@ -402,7 +441,7 @@ const TestOn = () => {
 				c2pi_position1: "테스트직급", // 직급
 				c2pi_cellphone1: "010-1234-1234", // 연락처
 				c2pi_email1: "test@exc.co.kr", // 이메일 주소입력
-				privacy_check: false, // 개인정보 수집, 이용 동의
+				privacy_check: true, // 개인정보 수집, 이용 동의
 			});
 			if (conference_addListCheck("payInfo")) {
 				set_payInfoObj({
@@ -419,9 +458,18 @@ const TestOn = () => {
 	return (
 		<>
 			<button className="btn btn-warning" style={{ color: "#fff" }} onClick={testTextput}>
-				{testPutOn ? "취소" : "테스트 입력"}
+				{testPutOn ? "테스트 입력취소" : "테스트 입력"}
 			</button>{" "}
-			<button className="btn btn-info" style={{ color: "#fff" }} onClick={() => set_adminOn(!adminOn)}>
+			<button
+				className="btn btn-info"
+				style={{ color: "#fff" }}
+				onClick={() => {
+					let result = !adminOn;
+					if (result) localStorage.removeItem("noAdmin");
+					else localStorage.setItem("noAdmin", "on");
+					set_adminOn(!adminOn);
+				}}
+			>
 				{adminOn ? "사용자로 보기" : "관리자로 보기"}
 			</button>{" "}
 		</>
@@ -430,31 +478,49 @@ const TestOn = () => {
 
 export default function Admin() {
 	const { cName } = useParams();
-	const { conferenceInfo, set_conferenceInfo, get_addJson } = useContext(ConferenceContext);
+	const { conferenceInfo, set_conferenceInfo, tableTypeQuestion_json } = useContext(ConferenceContext);
 
 	const setConferenceAdmin_before = () => {
-		// return;
 		console.log({
 			conference_code: cName,
 			conference_inner_title: conferenceInfo.conference_addition_title || "",
 			conference_background_color: conferenceInfo.conference_background_color || "",
 			conference_addition: conferenceInfo.conference_addition_input_info,
-			conference_addJson: conferenceInfo.addJson,
+			conference_addition_value: JSON.stringify(conferenceInfo.addJson),
+			conference_addition_origin: conferenceInfo.addJson,
 		});
-		return;
-		setConferenceAdmin({
-			conference_code: cName,
-			conference_inner_title: conferenceInfo.conference_addition_title || "",
-			conference_background_color: conferenceInfo.conference_background_color || "",
-			conference_addition: conferenceInfo.conference_addition_input_info,
-		})
-			.then(({ data }) => {
-				alert("관리자 저장완료!");
-				console.log(data);
-			})
-			.catch((err) => {
-				alert("오류!\nIT전략실 문의바람.");
+		// return;
+		if (tableTypeQuestion_json) {
+			let ordering = [];
+			tableTypeQuestion_json.table[2].map((v) => {
+				v.map((v2) => {
+					v2.map((v3) => {
+						ordering.push(v3);
+					});
+				});
 			});
+			const orderingSet = [...new Set(ordering)];
+			if (ordering.length > orderingSet.length) {
+				alert("중복 이름의 선택은 불가능합니다.");
+				return;
+			}
+		}
+		if(confirm("관리자 저장 완료 확인")) {
+			setConferenceAdmin({
+				conference_code: cName,
+				conference_inner_title: conferenceInfo.conference_addition_title || "",
+				conference_background_color: conferenceInfo.conference_background_color || "",
+				conference_addition: conferenceInfo.conference_addition_input_info,
+				conference_addition_value: JSON.stringify(conferenceInfo.addJson),
+			})
+				.then(({ data }) => {
+					alert("관리자 저장완료!");
+					console.log(data);
+				})
+				.catch((err) => {
+					alert("오류!\nIT전략실 문의바람.");
+				});
+		}
 	};
 
 	return (
@@ -493,26 +559,21 @@ export default function Admin() {
 			</div>
 			<h3>- 추가입력</h3>
 			<div>
-				{conferenceInfo.conference_person_reserve_count > 0 ? (
-					<>
-						<h4 className="c_red">* 신청자가 존재합니다.(추가입력 수정불가)</h4>
-					</>
-				) : (
-					<>
-						<h4>○ 공통</h4>
-						<article className="set-compo common">
-							<AddCommon />
-						</article>
-						<h4>○ 2024년도</h4>
-						<article className="set-compo">
-							<TwoRadio />
-							<AskNTwoText />
-							<AddTextQuestion />
-							<ListTypeQuestion />
-							<TableTypeQuestion />
-						</article>
-					</>
+				{conferenceInfo.conference_person_reserve_count > 0 && (
+					<h4 className="c_red">* 신청자가 존재합니다.(추가입력 수정불가)</h4>
 				)}
+				<h4>○ 공통</h4>
+				<article className="set-compo common">
+					<AddCommon />
+				</article>
+				<h4>○ 2024년도</h4>
+				<article className="set-compo">
+					<TwoRadio />
+					<AskNTwoText />
+					<AddTextQuestion />
+					<ListTypeQuestion />
+					<TableTypeQuestion />
+				</article>
 			</div>
 			<div className="admin-btn-wrap">
 				<TestOn />

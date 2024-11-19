@@ -63,18 +63,22 @@ export const ApplyInfoProvider = ({ children }) => {
 	const daumPostCode = () => {
 		new window.daum.Postcode({
 			oncomplete: (data) => {
+				console.log(data);
 				if (data.userSelectedType === "R") {
 					// 사용자가 도로명 주소를 선택했을 경우
 					appInfo.c2gi_address = data.roadAddress;
 				} else {
 					// 사용자가 지번 주소를 선택했을 경우(J)
-					appInfo.c2gi_address = data.jibunAddress;
+					// appInfo.c2gi_address = data.jibunAddress;
+					appInfo.c2gi_address = data.roadAddress;
 				}
 				// 우편번호를 입력한다.
 				appInfo.c2gi_post = data.zonecode;
 				set_appInfo({ ...appInfo });
 			},
-		}).open();
+		}).open({
+			popupKey: "addpopup1",
+		});
 	};
 	const [managerRegionObj, set_managerRegionObj] = useState({
 		sido: "", // 시도
@@ -108,25 +112,36 @@ export const ApplyInfoProvider = ({ children }) => {
 	//
 	const [addTextQuestion, set_addTextQuestion] = useState("");
 	//
-	const [listTypeQuestionObj, set_listTypeQuestionObj] = useState({
-		op1: "",
-		op2: "",
-		op3: "",
-		op4: "",
-		op5: "",
-	});
-	const change_listTypeQuestionObj = (e, attr) => {
-		set_listTypeQuestionObj({
-			...listTypeQuestionObj,
-			[e.target.name.replace("listTypeQuestion-", "")]: e.target.value,
+	const [listTypeQuestionEtc, set_listTypeQuestionEtc] = useState({});
+	const change_listTypeQuestionEtc = (e) => {
+		set_listTypeQuestionEtc({
+			...listTypeQuestionEtc,
+			[e.target.name.replace("listTypeEtc_", "")]: e.target.value,
 		});
 	};
-	const [listTypeQuestionEtc, set_listTypeQuestionEtc] = useState("");
+	const [listTypeQuestionObj, set_listTypeQuestionObj] = useState({});
+	const change_listTypeQuestionObj = (e, cancel) => {
+		set_listTypeQuestionObj({
+			...listTypeQuestionObj,
+			[e.target.name.replace("listTypeOpt_", "")]: e.target.value,
+		});
+	};
 	//
 	const [tableTypeQuestionList, set_tableTypeQuestionList] = useState([]);
-	const change_tableTypeQuestionList = (e) => {
+	const change_tableTypeQuestionList = (e, ordering) => {
 		let list = [...tableTypeQuestionList];
-		if (e.target.checked) list.push(e.target.value);
+		let storeIdx = 0;
+		let findIdx = ordering.findIndex((v) => v.startsWith(e.target.value));
+		if (list.length >= 1) {
+			for (let idx in list) {
+				storeIdx = idx;
+				let value = list[idx];
+				let position = ordering.findIndex((v) => v.startsWith(value));
+				if (findIdx < position) break;
+				else if (idx == list.length - 1) storeIdx++;
+			}
+		}
+		if (e.target.checked) list.splice(storeIdx, 0, e.target.value);
 		else list = list.filter((v) => v !== e.target.value);
 		set_tableTypeQuestionList([...list]);
 	};
@@ -174,7 +189,7 @@ export const ApplyInfoProvider = ({ children }) => {
 				set_listTypeQuestionObj,
 				change_listTypeQuestionObj,
 				listTypeQuestionEtc,
-				set_listTypeQuestionEtc,
+				change_listTypeQuestionEtc,
 				tableTypeQuestionList,
 				set_tableTypeQuestionList,
 				change_tableTypeQuestionList,

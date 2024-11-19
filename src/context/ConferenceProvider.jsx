@@ -1,4 +1,4 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { getConference } from "../services/conference";
 
@@ -14,17 +14,21 @@ export const ConferenceProvider = ({ children }) => {
 	});
 	let [curAddInput, set_curAddInput] = useState(null);
 	const change_conference_addition_input_info = (e) => {
-		let list = [...conferenceInfo.conference_addition_input_info];
-		if (e.target.checked) {
-			list.push(e.target.value);
+		if (conferenceInfo.conference_person_reserve_count > 0) {
+			alert("신청자가 존재합니다.(추가입력 수정불가)");
 		} else {
-			list = list.filter((v) => v !== e.target.value);
+			let list = [...conferenceInfo.conference_addition_input_info];
+			if (e.target.checked) {
+				list.push(e.target.value);
+			} else {
+				list = list.filter((v) => v !== e.target.value);
+			}
+			set_curAddInput(e.target.value);
+			set_conferenceInfo({
+				...conferenceInfo,
+				conference_addition_input_info: list,
+			});
 		}
-		set_curAddInput(e.target.value);
-		set_conferenceInfo({
-			...conferenceInfo,
-			conference_addition_input_info: list,
-		});
 	};
 	// 추가입력사항 체크
 	const conference_addListCheck = (add) => conferenceInfo.conference_addition_input_info.includes(add);
@@ -42,6 +46,7 @@ export const ConferenceProvider = ({ children }) => {
 			},
 		});
 	};
+
 	useEffect(() => {
 		// 추가
 		if (conferenceInfo.conference_addition_input_info.includes(curAddInput)) {
@@ -72,14 +77,20 @@ export const ConferenceProvider = ({ children }) => {
 					{
 						alert: "'기업규모'를 선택해주세요.",
 						question: "기업규모",
-						type: 2, // type 1 : text, type 2 : radio
+						type: "2", // type 1 : text, type 2 : radio
 						required: true,
-						data: ["50인 미만", "50~100명 미만", "100~300명 미만", "300~500명 미만", "500명 이상"],
+						data: [
+							"50인 미만",
+							"50~100명 미만",
+							"100~300명 미만",
+							"300~500명 미만",
+							"500명 이상",
+						],
 					},
 					{
 						alert: "'기업업종'을 선택해주세요.",
 						question: "기업업종",
-						type: 2, // type 1 : text, type 2 : radio
+						type: "2", // type 1 : text, type 2 : radio
 						required: true,
 						data: [
 							"제조업",
@@ -96,28 +107,28 @@ export const ConferenceProvider = ({ children }) => {
 					{
 						alert: "'인사팀 인원'을 입력해주세요.",
 						question: "인사팀 인원",
-						type: 1, // type 1 : text, type 2 : radio
+						type: "1", // type 1 : text, type 2 : radio
 						required: false,
 						data: "명",
 					},
 					{
 						alert: "'채용 및 교육을 위한 직무기술서를 보유 여부'를 입력해주세요.",
 						question: "채용 및 교육을 위한<br />직무기술서를 보유하고 있습니까?",
-						type: 2, // type 1 : text, type 2 : radio
+						type: "2", // type 1 : text, type 2 : radio
 						required: false,
 						data: ["예", "아니오"],
 					},
 					{
 						alert: "'직무별 평가 역량을 보유 여부'를 선택해주세요.",
 						question: "직무별 평가 역량을 보유하고 있습니까?",
-						type: 2, // type 1 : text, type 2 : radio
+						type: "2", // type 1 : text, type 2 : radio
 						required: false,
 						data: ["예", "아니오"],
 					},
 					{
 						alert: "컨설팅 대상 기업으로 선정 시 희망하는 착수 일정을 표기해주십시오.",
 						question: "컨설팅 대상 기업으로 선정 시<br />희망하는 착수 일정을 표기해주십시오.",
-						type: 2, // type 1 : text, type 2 : radio
+						type: "2", // type 1 : text, type 2 : radio
 						required: false,
 						data: ["2분기 (3~6월)", "3분기 (6~9월)"],
 					},
@@ -125,7 +136,12 @@ export const ConferenceProvider = ({ children }) => {
 			}
 			if (result == "tableTypeQuestion") {
 				conferenceInfo.addJson[result] = {
-					text: ["궁금하신 내용", "계획 분야", "아래의 항목 중, 궁금하신 내용을 선택해 주세요.", "(복수 선택 가능)"],
+					text: [
+						"궁금하신 내용",
+						"계획 분야",
+						"아래의 항목 중, 궁금하신 내용을 선택해 주세요.",
+						"(복수 선택 가능)",
+					],
 					table: [
 						["공통역량", "직무역량", "리더십역량", "기타역량"],
 						[
@@ -147,11 +163,22 @@ export const ConferenceProvider = ({ children }) => {
 								["신입사원 온보딩", "경력직 입사자"],
 							],
 							[
-								["AI/AX/DT 교육|NEW", "ART 솔루션|NEW", "공통직무 Skill UP", "경영 시뮬레이션|HOT"],
+								[
+									"AI/AX/DT 교육|NEW",
+									"ART 솔루션|NEW",
+									"공통직무 Skill UP",
+									"경영 시뮬레이션|HOT",
+								],
 								["AI활용 세일즈 상담", "악성 민원 대응"],
 							],
 							[
-								["리더십 텐트 진단", "신임 팀장 리더십", "원온원 소통법|HOT", "면접관역량", "MBA플러스"],
+								[
+									"리더십 텐트 진단",
+									"신임 팀장 리더십",
+									"원온원 소통법|HOT",
+									"면접관역량",
+									"MBA플러스",
+								],
 								["저성과자 과정"],
 								["승진자 과정"],
 							],
@@ -171,6 +198,17 @@ export const ConferenceProvider = ({ children }) => {
 		set_conferenceInfo({ ...conferenceInfo });
 	}, [conferenceInfo.conference_addition_input_info]);
 
+	const addJsonObj = useMemo(() => {
+		if (conferenceInfo.addJson)
+			return Object.entries(conferenceInfo.addJson).reduce((acc, cur) => {
+				acc[cur[0] + "_json"] = cur[1];
+				acc["change_cInfo_" + cur[0]] = () => {
+					change_cInfo_addJson("" + cur[0], cur[1]);
+				};
+				return acc;
+			}, {});
+		else return {};
+	});
 	/* -------------------------- */
 
 	// 리스트, 테이블 만들기 위한
@@ -180,18 +218,36 @@ export const ConferenceProvider = ({ children }) => {
 		if (conferenceInfo.remote_status) {
 			set_adminOn(true);
 		}
+		let status = localStorage.getItem("noAdmin");
+		if (status) set_adminOn(false);
 	}, [conferenceInfo.remote_status]);
 
 	useEffect(() => {
 		if (cName) {
 			getConference(cName).then(({ data }) => {
-				// console.log(data.data);
-				if (data.data)
-					set_conferenceInfo({
+				const now = new Date();
+				const start = new Date(data.data.conference_recv_startdate + " 00:00:00");
+				if (!data.data.remote_status && now < start) {
+					alert("컨퍼런스 기간이 아닙니다.\n감사합니다.");
+					if (
+						/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+							navigator.userAgent
+						)
+					) {
+						location.href = "https://m.exc.co.kr/";
+					} else {
+						location.href = "https://www.exc.co.kr/";
+					}
+					return;
+				}
+				if (data.data) {
+					const obj = {
 						...conferenceInfo,
+						addJson: data.data.conference_addition_input_info_value || {},
 						...data.data,
-					});
-				else navigate("/notPage", { replace: true });
+					};
+					set_conferenceInfo(obj);
+				} else navigate("/notPage", { replace: true });
 			});
 		} else {
 			navigate("/notPage", { replace: true });
@@ -209,6 +265,7 @@ export const ConferenceProvider = ({ children }) => {
 				change_cInfo_addJson,
 				adminOn,
 				set_adminOn,
+				...addJsonObj,
 			}}
 		>
 			{children}

@@ -3,11 +3,10 @@ import { ConferenceContext } from "../../context/ConferenceProvider";
 import { ApplyInfoContext } from "../../context/ApplyInfoProvider";
 
 export default function TwoRadio() {
-	const { get_addJson } = useContext(ConferenceContext);
+	const { twoRadio_json } = useContext(ConferenceContext);
 	const { set_twoRadio } = useContext(ApplyInfoContext);
 
-	const jsonData = get_addJson("twoRadio") || [];
-
+	if(twoRadio_json) 
 	return (
 		<tr>
 			<td colSpan="4">
@@ -21,7 +20,7 @@ export default function TwoRadio() {
 							set_twoRadio(e.target.value);
 						}}
 					/>{" "}
-					{jsonData[1]}
+					{twoRadio_json[1]}
 				</label>
 				<img src="" style={{ width: "60px", height: "1px" }} />
 				<label style={{ fontSize: "18px", fontWeight: "700" }}>
@@ -34,7 +33,7 @@ export default function TwoRadio() {
 							set_twoRadio(e.target.value);
 						}}
 					/>{" "}
-					{jsonData[2]}
+					{twoRadio_json[2]}
 				</label>
 			</td>
 		</tr>

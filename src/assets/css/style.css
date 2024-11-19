@@ -16,10 +16,18 @@
 /* NotPage */
 #notPage {
 	width: 100%;
-	height: 100%;
+	height: 100vh;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	/* flex-wrap: nowrap; */
 	text-align: center;
+}
+/*  */
+.application-area .form_table input:focus {
+	background-color: #fff;
+	color: #000;
+}
+.application-area .form_table input:focus::placeholder {
+	color: rgba(39, 34, 34, 0.5);
 }

@@ -15,7 +15,6 @@ const AxiosInterceptor = ({ children }) => {
 
 	// 요청 성공
 	const requestFulfill = async (config) => {
-		// console.log(config);
 		if (config.url.startsWith("/api")) {
 			config.baseURL = baseURL1;
 		}

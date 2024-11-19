@@ -14,7 +14,8 @@ import { ApplyInfoContext } from "../../context/ApplyInfoProvider";
 
 // 신청하기 submit
 const ApplySubmit = () => {
-	const { conferenceInfo, conference_addListCheck, get_addJson } = useContext(ConferenceContext);
+	const { conferenceInfo, conference_addListCheck, get_addJson, listTypeQuestion_json } =
+		useContext(ConferenceContext);
 	const {
 		appInfo,
 		managerRegionObj,
@@ -29,9 +30,6 @@ const ApplySubmit = () => {
 
 	// 신청하기
 	const applyConference_before = () => {
-		// console.log(appInfo);
-		// console.log(twoRadio);
-		// console.log(tableTypeQuestionList);
 		const fEle = document.messageForm;
 		const scrAndFocus = (target, ment) => {
 			alert(ment);
@@ -58,7 +56,13 @@ const ApplySubmit = () => {
 		if (!form_check("c2pi_team1", "'부서명'을 입력해주세요.")) return;
 		if (!form_check("c2pi_position1", "'직급'을 입력해주세요.")) return;
 		if (!form_check("c2pi_cellphone1", "'연락처'을 입력해주세요.")) return;
-		if (!form_check("c2pi_cellphone1", "'연락처' 형식에 맞지 않습니다.", /^01([0|1|6|7|8|9])-?([0-9]{3,4})-?([0-9]{4})$/))
+		if (
+			!form_check(
+				"c2pi_cellphone1",
+				"'연락처' 형식에 맞지 않습니다.",
+				/^01([0|1|6|7|8|9])-?([0-9]{3,4})-?([0-9]{4})$/
+			)
+		)
 			return;
 		if (!form_check("c2pi_email1", "'이메일'을 입력해주세요.")) return;
 		if (
@@ -87,10 +91,19 @@ const ApplySubmit = () => {
 			if (!form_check("c2pi_paymethod1", "'결제방법'을 입력해주세요.", undefined, payInfoObj)) return;
 			if (payInfoObj.c2pi_paymethod1 == 1) {
 				if (!form_check("c2pi_payname1", "'입금자명'을 입력해주세요.", undefined, payInfoObj)) return;
-				if (!form_check("c2pi_paydate1", "'입금예정일'을 입력해주세요.", undefined, payInfoObj)) return;
+				if (!form_check("c2pi_paydate1", "'입금예정일'을 입력해주세요.", undefined, payInfoObj))
+					return;
 				if (!form_check("c2pi_proof1", "'증빙선택'을 입력해주세요.", undefined, payInfoObj)) return;
 				if (payInfoObj.c2pi_proof1 == 2) {
-					if (!form_check("c2pi_cashphone1", "'휴대폰번호(개인)'을 입력해주세요.", undefined, payInfoObj)) return;
+					if (
+						!form_check(
+							"c2pi_cashphone1",
+							"'휴대폰번호(개인)'을 입력해주세요.",
+							undefined,
+							payInfoObj
+						)
+					)
+						return;
 					if (
 						!form_check(
 							"c2pi_cashphone1",
@@ -101,7 +114,15 @@ const ApplySubmit = () => {
 					)
 						return;
 				} else if (payInfoObj.c2pi_proof1 == 3) {
-					if (!form_check("c2pi_sauplicense1", "'사업자 등록증'을 등록해주세요.", undefined, payInfoObj)) return;
+					if (
+						!form_check(
+							"c2pi_sauplicense1",
+							"'사업자 등록증'을 등록해주세요.",
+							undefined,
+							payInfoObj
+						)
+					)
+						return;
 				}
 			} else if (payInfoObj.c2pi_paymethod1 == 2) {
 				if (!form_check("c2pi_proof2", "'증빙선택'을 입력해주세요.", undefined, payInfoObj)) return;
@@ -124,35 +145,30 @@ const ApplySubmit = () => {
 		//
 		if (conference_addListCheck("addTextQuestion")) {
 			if (!addTextQuestion) {
-				scrAndFocus(fEle["addTextQuestion"], `'${get_addJson("addTextQuestion")[0]}'를(을) 입력해주세요.`);
+				scrAndFocus(
+					fEle["addTextQuestion"],
+					`'${get_addJson("addTextQuestion")[0]}'를(을) 입력해주세요.`
+				);
 				return;
 			}
 		}
 		//
 		if (conference_addListCheck("listTypeQuestion")) {
-			if (!listTypeQuestionObj.op1) {
-				scrAndFocus(fEle["listTypeQuestion-op1"], "'기업규모'를 선택해주세요.");
-				return;
-			}
-			if (!listTypeQuestionObj.op2) {
-				scrAndFocus(fEle["listTypeQuestion-op2"], "'기업업종'을 선택해주세요.");
-				return;
-			}
-			if (!listTypeQuestionEtc) {
-				scrAndFocus(fEle["listTypeQuestionEtc"], "'인사팀 인원'을 입력해주세요.");
-				return;
-			}
-			if (!listTypeQuestionObj.op3) {
-				scrAndFocus(fEle["listTypeQuestion-op3"], "'채용 및 교육을 위한 직무기술서를 보유 여부'를 입력해주세요.");
-				return;
-			}
-			if (!listTypeQuestionObj.op4) {
-				scrAndFocus(fEle["listTypeQuestion-op4"], "'직무별 평가 역량을 보유 여부'를 선택해주세요.");
-				return;
-			}
-			if (!listTypeQuestionObj.op5) {
-				scrAndFocus(fEle["listTypeQuestion-op5"], "컨설팅 대상 기업으로 선정 시 희망하는 착수 일정을 표기해주십시오.");
-				return;
+			for (let idx in listTypeQuestion_json) {
+				const info = listTypeQuestion_json[idx];
+				if (info.required) {
+					if (info.type == 1) {
+						if (!listTypeQuestionEtc[idx]) {
+							scrAndFocus(fEle["listTypeEtc_" + idx], info.alert);
+							return;
+						}
+					} else if (info.type == 2) {
+						if (!listTypeQuestionObj[idx]) {
+							scrAndFocus(fEle["listTypeOpt_" + idx], info.alert);
+							return;
+						}
+					}
+				}
 			}
 		}
 		//
@@ -194,7 +210,8 @@ const ApplySubmit = () => {
 		}
 		if (conference_addListCheck("listTypeQuestion")) {
 			options.push(...Object.values(listTypeQuestionObj));
-			etcs.push(listTypeQuestionEtc);
+			const filter = Object.values(listTypeQuestionEtc).filter((v) => v !== "");
+			if (filter.length > 0) etcs.push(...filter);
 		}
 		if (conference_addListCheck("tableTypeQuestion")) {
 			etcs.push(...tableTypeQuestionList);
@@ -222,37 +239,53 @@ const ApplySubmit = () => {
 };
 
 export default function AppNormal() {
-	const [formOpen, set_formOpen] = useState(true);
-	const { conferenceInfo, conference_addListCheck } = useContext(ConferenceContext);
+	const [formOpen, set_formOpen] = useState(0);
+	const { conferenceInfo, conference_addListCheck, adminOn } = useContext(ConferenceContext);
 	const { appInfo, set_appInfo, change_appInfo, privacyView, set_privacyView, daumPostCode, phoneFormat } =
 		useContext(ApplyInfoContext);
 
 	useEffect(() => {
 		if (conferenceInfo.conference_recv_startdate && conferenceInfo.conference_recv_enddate) {
 			const now = new Date();
+			const start = new Date(conferenceInfo.conference_recv_startdate + " 00:00:00");
 			const end = new Date(conferenceInfo.conference_recv_enddate + " 23:59:59");
-			if (end < now) {
-				set_formOpen(false);
+			if (now < start) {
+				set_formOpen(1);
 			}
+			else if (end < now) set_formOpen(2);
+			else set_formOpen(3);
 		}
 	}, [conferenceInfo]);
 
 	return (
 		<div id="appMain" className="application-area">
 			<h3 className="mdl_01_h3">{conferenceInfo.conference_addition_title}</h3>
-			{!formOpen ? (
+			{!adminOn && formOpen == 1 && (
+				<div className="close_content">
+					<div className="no_contents">
+						<h3 className="no_contents_tit">컨퍼런스 기간이 아닙니다</h3>
+						<p className="no_contents_info long">기대해주세요.</p>
+					</div>
+				</div>
+			)}
+			{!adminOn && formOpen == 2 && (
 				<div className="close_content">
 					<div className="no_contents">
 						<h3 className="no_contents_tit">신청이 모두 마감되었습니다.</h3>
 						<p className="no_contents_info long">보여주신 뜨거운 관심에 감사드립니다.</p>
 					</div>
 				</div>
-			) : (
+			)}
+			{(adminOn || formOpen == 3) && (
 				<>
 					<h2 className="mdl_01_h2">*지금 바로 신청하세요.</h2>
 					<form name="messageForm" method="post">
 						<div className="inquiry_con">
-							<table width="100%" className="form_table form_table_company" style={{ marginBottom: "30px" }}>
+							<table
+								width="100%"
+								className="form_table form_table_company"
+								style={{ marginBottom: "30px" }}
+							>
 								<tbody>
 									<tr>
 										<th>회사명</th>
@@ -408,9 +441,9 @@ export default function AppNormal() {
 											/>
 										</td>
 									</tr>
+									{conference_addListCheck("twoRadio") && <TwoRadio />}
 									{conference_addListCheck("askNTwoText") && <AskNTwoText />}
 									{conference_addListCheck("addTextQuestion") && <AddTextQuestion />}
-									{conference_addListCheck("twoRadio") && <TwoRadio />}
 									{conference_addListCheck("listTypeQuestion") && <ListTypeQuestion />}
 									{conference_addListCheck("tableTypeQuestion") && <TableTypeQuestion />}
 								</tbody>
@@ -421,13 +454,20 @@ export default function AppNormal() {
 							{/* 개인정보 수집, 이용 동의 */}
 							<div className="privacy-item toggle-item toggle-open" style={{ clear: "both" }}>
 								<div className="privacy_head agree">
-									<div style={{ display: "inline-block", width: "180px", position: "relative" }}>
+									<div
+										style={{
+											display: "inline-block",
+											width: "180px",
+											position: "relative",
+										}}
+									>
 										<div className="application_checkbox_area2">
 											<input
 												type="checkbox"
 												id="privacyCheck"
 												name="privacy_check"
 												value="Y"
+												checked={appInfo.privacy_check}
 												onChange={(e) => {
 													set_appInfo({
 														...appInfo,
@@ -436,14 +476,20 @@ export default function AppNormal() {
 												}}
 											/>
 											<label htmlFor="privacyCheck">
-												<span style={{ fontSize: "0.8em" }}>개인정보 수집,이용 동의</span>
+												<span style={{ fontSize: "0.8em" }}>
+													개인정보 수집,이용 동의
+												</span>
 											</label>
 										</div>
 									</div>
 									<span
 										className="option"
 										onClick={() => set_privacyView(!privacyView)}
-										style={{ lineHeight: "19px", verticalAlign: "top", cursor: "pointer" }}
+										style={{
+											lineHeight: "19px",
+											verticalAlign: "top",
+											cursor: "pointer",
+										}}
 									>
 										[내용보기]
 									</span>

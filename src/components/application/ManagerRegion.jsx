@@ -12,7 +12,8 @@ export default function ManagerRegion() {
 			<td colSpan="5">
 				<div className="sido-name">
 					<span>
-						지역 선택 <span style={{ color: "#f00", marginLeft: "10px" }}>* 담당자 지정을 위해 필요</span>
+						지역 선택{" "}
+						<span style={{ color: "#f00", marginLeft: "10px" }}>* 담당자 지정을 위해 필요</span>
 					</span>
 				</div>
 				<div style={{ display: "flex" }}>
@@ -24,6 +25,7 @@ export default function ManagerRegion() {
 							set_managerRegionObj({
 								...managerRegionObj,
 								sido: e.target.value,
+								sigungu: "",
 							})
 						}
 						placeholder="지역"
