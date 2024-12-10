@@ -222,6 +222,8 @@ const ApplySubmit = () => {
 		if (!submitObj.c2pi_sauplicense1) delete submitObj.c2pi_sauplicense1;
 		const confirmCheck = confirm("신청완료 하시겠습니까??");
 		if (confirmCheck) {
+			console.log(submitObj);
+			return;
 			applyConference(submitObj)
 				.then(({ data }) => {
 					alert("신청 완료되었습니다.\n감사합니다.");
