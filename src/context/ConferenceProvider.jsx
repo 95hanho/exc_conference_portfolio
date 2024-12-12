@@ -225,32 +225,36 @@ export const ConferenceProvider = ({ children }) => {
 
 	useEffect(() => {
 		if (cName) {
-			getConference(cName).then(({ data }) => {
-				console.log(data.data);
-				const now = new Date();
-				const start = new Date(data.data.conference_recv_startdate + " 00:00:00");
-				if (!data.data.remote_status && now < start) {
-					alert("컨퍼런스 기간이 아닙니다.\n감사합니다.");
-					if (
-						/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
-							navigator.userAgent
-						)
-					) {
-						location.href = "https://m.exc.co.kr/";
-					} else {
-						location.href = "https://www.exc.co.kr/";
+			getConference(cName)
+				.then(({ data }) => {
+					console.log(data.data);
+					const now = new Date();
+					const start = new Date(data.data.conference_recv_startdate + " 00:00:00");
+					if (!data.data.remote_status && now < start) {
+						alert("컨퍼런스 기간이 아닙니다.\n감사합니다.");
+						if (
+							/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
+								navigator.userAgent
+							)
+						) {
+							location.href = "https://m.exc.co.kr/";
+						} else {
+							location.href = "https://www.exc.co.kr/";
+						}
+						return;
 					}
-					return;
-				}
-				if (data.data) {
-					const obj = {
-						...conferenceInfo,
-						addJson: data.data.conference_addition_input_info_value || {},
-						...data.data,
-					};
-					set_conferenceInfo(obj);
-				} else navigate("/notPage", { replace: true });
-			});
+					if (data.data) {
+						const obj = {
+							...conferenceInfo,
+							addJson: data.data.conference_addition_input_info_value || {},
+							...data.data,
+						};
+						set_conferenceInfo(obj);
+					} else navigate("/notPage", { replace: true });
+				})
+				.catch((err) => {
+					navigate("/notPage", { replace: true });
+				});
 		} else {
 			navigate("/notPage", { replace: true });
 		}
