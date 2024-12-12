@@ -225,6 +225,7 @@ export const ConferenceProvider = ({ children }) => {
 	useEffect(() => {
 		if (cName) {
 			getConference(cName).then(({ data }) => {
+				console.log(data.data);
 				const now = new Date();
 				const start = new Date(data.data.conference_recv_startdate + " 00:00:00");
 				if (!data.data.remote_status && now < start) {

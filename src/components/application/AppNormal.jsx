@@ -253,8 +253,7 @@ export default function AppNormal() {
 			const end = new Date(conferenceInfo.conference_recv_enddate + " 23:59:59");
 			if (now < start) {
 				set_formOpen(1);
-			}
-			else if (end < now) set_formOpen(2);
+			} else if (end < now) set_formOpen(2);
 			else set_formOpen(3);
 		}
 	}, [conferenceInfo]);
