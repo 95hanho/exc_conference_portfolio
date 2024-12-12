@@ -63,7 +63,6 @@ export const ApplyInfoProvider = ({ children }) => {
 	const daumPostCode = () => {
 		new window.daum.Postcode({
 			oncomplete: (data) => {
-				console.log(data);
 				if (data.userSelectedType === "R") {
 					// 사용자가 도로명 주소를 선택했을 경우
 					appInfo.c2gi_address = data.roadAddress;

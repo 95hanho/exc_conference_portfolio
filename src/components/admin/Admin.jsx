@@ -505,7 +505,7 @@ export default function Admin() {
 				return;
 			}
 		}
-		if(confirm("관리자 저장 완료 확인")) {
+		if (confirm("관리자 저장 완료 확인")) {
 			setConferenceAdmin({
 				conference_code: cName,
 				conference_inner_title: conferenceInfo.conference_addition_title || "",
