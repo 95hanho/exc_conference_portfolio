@@ -50,9 +50,10 @@ export const ConferenceProvider = ({ children }) => {
 	useEffect(() => {
 		// 추가
 		if (conferenceInfo.conference_addition_input_info.includes(curAddInput)) {
-			let result = conferenceInfo.conference_addition_input_info.find(
-				(v) => !Object.keys(conferenceInfo.addJson).includes(v)
-			);
+			let result = conferenceInfo.conference_addition_input_info.find((v) => {
+				const normal_addition = ["managerRegion", "payInfo"];
+				return !Object.keys(conferenceInfo.addJson).includes(v) && !normal_addition.includes(v);
+			});
 			// conferenceInfo.addJson[result] = {};
 			// 기본값 세팅
 			if (result == "twoRadio") {

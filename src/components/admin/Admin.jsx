@@ -506,14 +506,6 @@ export default function Admin() {
 			}
 		}
 		if (confirm("관리자 저장 완료 확인")) {
-			console.log({
-				conference_code: cName,
-				conference_inner_title: conferenceInfo.conference_addition_title || "",
-				conference_background_color: conferenceInfo.conference_background_color || "",
-				conference_addition: conferenceInfo.conference_addition_input_info,
-				conference_addition_value: JSON.stringify(conferenceInfo.addJson),
-			});
-			return;
 			setConferenceAdmin({
 				conference_code: cName,
 				conference_inner_title: conferenceInfo.conference_addition_title || "",
