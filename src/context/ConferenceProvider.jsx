@@ -233,6 +233,7 @@ export const ConferenceProvider = ({ children }) => {
 
   useEffect(() => {
     if (cName) {
+      console.log('cName', cName);
       getConference(cName)
         .then(({ data }) => {
           // console.log(data.data);

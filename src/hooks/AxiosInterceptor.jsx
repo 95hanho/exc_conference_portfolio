@@ -3,13 +3,9 @@ import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 
 const instance = axios.create({
-  // baseURL: "https://m-dev.exc.co.kr",
-  // baseURL: "https://apihome.exc.co.kr",
-  //   baseURL: "http://localhost:9238",
 });
 
-// const baseURL1 = "https://apihome.exc.co.kr";
-const baseURL1 = "http://localhost:9370/";
+const baseURL1 = process.env.VITE_BASEURL;
 
 const AxiosInterceptor = ({ children }) => {
   const location = useLocation();
