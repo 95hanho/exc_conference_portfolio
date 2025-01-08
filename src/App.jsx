@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { AxiosInterceptor } from "./hooks/AxiosInterceptor.jsx";
 import AllLoding from "./components/AllLoding.jsx";
@@ -12,14 +12,23 @@ const Change_router = () => {
 	useEffect(() => {}, [location.pathname]);
 };
 
+const GO_PORTFOLIO = () => {
+	console.log('GO_PORTFOLIO');
+	const navigate = useNavigate();
+	useEffect(() => {
+		navigate(`/CCF-CBH92024100710300094PV`, { replace: true });
+	  }, []);
+}
+
 function App() {
 	return (
 		<>
 			<div className="wrapper">
-				<BrowserRouter basename="/conference/">
+				<BrowserRouter basename="/conference">
 					<AxiosInterceptor>
 						<Change_router />
 						<Routes>
+							<Route path="/" element={<GO_PORTFOLIO />} />
 							<Route path="/notPage" element={<NotPage />} />
 							<Route
 								path="/:cName"
@@ -35,7 +44,7 @@ function App() {
 						</Routes>
 					</AxiosInterceptor>
 				</BrowserRouter>
-				<AllLoding />
+				<AllLoding /> 
 			</div>
 		</>
 	);
