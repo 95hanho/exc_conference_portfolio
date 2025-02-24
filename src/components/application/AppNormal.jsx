@@ -245,7 +245,8 @@ const ApplySubmit = () => {
     if (conference_addListCheck("managerRegion")) {
       submitObj = {
         ...submitObj,
-        ...managerRegionObj
+        sido: managerRegionObj.sido,
+        sigungu: managerRegionObj.sigungu || null
       };
     }
     if (conference_addListCheck("twoRadio")) {
