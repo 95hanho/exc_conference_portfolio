@@ -46,12 +46,7 @@ const AddCommon = () => {
 };
 // 2택1 라디오버튼
 const TwoRadio = () => {
-	const {
-		change_conference_addition_input_info,
-		conference_addListCheck,
-		twoRadio_json,
-		change_cInfo_twoRadio,
-	} = useContext(ConferenceContext);
+	const { change_conference_addition_input_info, conference_addListCheck, twoRadio_json, change_cInfo_twoRadio } = useContext(ConferenceContext);
 
 	return (
 		<section>
@@ -122,10 +117,7 @@ const TwoRadio = () => {
 										change_cInfo_twoRadio();
 									}}
 								/>
-								<label
-									htmlFor="floatingInputValue"
-									className="d-flex align-items-center fs-13px"
-								>
+								<label htmlFor="floatingInputValue" className="d-flex align-items-center fs-13px">
 									오른쪽
 								</label>
 							</form>
@@ -138,12 +130,8 @@ const TwoRadio = () => {
 };
 // 질문 후 2개중1개 radio 답변
 const AskNTwoText = () => {
-	const {
-		change_conference_addition_input_info,
-		conference_addListCheck,
-		askNTwoText_json,
-		change_cInfo_askNTwoText,
-	} = useContext(ConferenceContext);
+	const { change_conference_addition_input_info, conference_addListCheck, askNTwoText_json, change_cInfo_askNTwoText } =
+		useContext(ConferenceContext);
 
 	return (
 		<section>
@@ -234,10 +222,7 @@ const AskNTwoText = () => {
 										change_cInfo_askNTwoText();
 									}}
 								/>
-								<label
-									htmlFor="floatingInputValue"
-									className="d-flex align-items-center fs-13px"
-								>
+								<label htmlFor="floatingInputValue" className="d-flex align-items-center fs-13px">
 									오른쪽
 								</label>
 							</form>
@@ -250,12 +235,8 @@ const AskNTwoText = () => {
 };
 // 추가 텍스트 지문
 const AddTextQuestion = () => {
-	const {
-		conference_addListCheck,
-		change_conference_addition_input_info,
-		addTextQuestion_json,
-		change_cInfo_addTextQuestion,
-	} = useContext(ConferenceContext);
+	const { conference_addListCheck, change_conference_addition_input_info, addTextQuestion_json, change_cInfo_addTextQuestion } =
+		useContext(ConferenceContext);
 
 	return (
 		<section>
@@ -321,8 +302,7 @@ const AddTextQuestion = () => {
 };
 // 리스트형 지문
 const ListTypeQuestion = () => {
-	const { conferenceInfo, change_set_conferenceInfo, change_conference_addition_input_info } =
-		useContext(ConferenceContext);
+	const { conferenceInfo, change_set_conferenceInfo, change_conference_addition_input_info } = useContext(ConferenceContext);
 
 	return (
 		<section>
@@ -344,12 +324,8 @@ const ListTypeQuestion = () => {
 };
 // 테이블형 지문
 const TableTypeQuestion = () => {
-	const {
-		conferenceInfo,
-		change_conference_addition_input_info,
-		tableTypeQuestion_json,
-		change_cInfo_tableTypeQuestion,
-	} = useContext(ConferenceContext);
+	const { conferenceInfo, change_conference_addition_input_info, tableTypeQuestion_json, change_cInfo_tableTypeQuestion } =
+		useContext(ConferenceContext);
 
 	return (
 		<section>
@@ -524,7 +500,7 @@ export default function Admin() {
 	};
 
 	return (
-		<div className="admin-set">
+		<div className="admin-set" style={{ display: "none" }}>
 			<h2>관리자 설정(허가된 IP로만 저장가능)</h2>
 			<h3>- 기본설정</h3>
 			<div>
@@ -559,9 +535,7 @@ export default function Admin() {
 			</div>
 			<h3>- 추가입력</h3>
 			<div>
-				{conferenceInfo.conference_person_reserve_count > 0 && (
-					<h4 className="c_red">* 신청자가 존재합니다.(추가입력 수정불가)</h4>
-				)}
+				{conferenceInfo.conference_person_reserve_count > 0 && <h4 className="c_red">* 신청자가 존재합니다.(추가입력 수정불가)</h4>}
 				<h4>○ 공통</h4>
 				<article className="set-compo common">
 					<AddCommon />
