@@ -3,10 +3,10 @@ import { ApplyInfoContext } from "../../context/ApplyInfoProvider";
 import { ConferenceContext } from "../../context/ConferenceProvider";
 
 export default function AddTextQuestion() {
-	const { addTextQuestion_json } = useContext(ConferenceContext);
-	const { addTextQuestion, set_addTextQuestion } = useContext(ApplyInfoContext);
+	const { addTextQuestionJson } = useContext(ConferenceContext);
+	const { addTextQuestion, setAddTextQuestion } = useContext(ApplyInfoContext);
 
-	if (addTextQuestion_json)
+	if (addTextQuestionJson)
 		return (
 			<tr>
 				<td colSpan="3">
@@ -16,10 +16,10 @@ export default function AddTextQuestion() {
 						name="addTextQuestion"
 						className="input"
 						title="추가질문"
-						placeholder={addTextQuestion_json[1]}
+						placeholder={addTextQuestionJson[1]}
 						maxLength="50"
 						value={addTextQuestion}
-						onChange={(e) => set_addTextQuestion(e.target.value)}
+						onChange={(e) => setAddTextQuestion(e.target.value)}
 					/>
 				</td>
 			</tr>

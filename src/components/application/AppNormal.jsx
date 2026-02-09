@@ -11,11 +11,18 @@ import TwoRadio from "./TwoRadio";
 import ListTypeQuestion from "./ListTypeQuestion";
 import TableTypeQuestion from "./TableTypeQuestion";
 import { ApplyInfoContext } from "../../context/ApplyInfoProvider";
+import ButtonRadio from "./ButtonRadio";
+import { useParams } from "react-router-dom";
+
+// 제목주석 수정
+const titleComment = (baseUrl) => {
+	if (baseUrl === "CCF-K9ZW20251113115034G27I") return "추첨 5팀, 사무실 간식박스 증정(5만원 상당)";
+	return "지금 바로 신청하세요.";
+};
 
 // 신청하기 submit
 const ApplySubmit = () => {
-	const { conferenceInfo, conference_addListCheck, get_addJson, listTypeQuestion_json } =
-		useContext(ConferenceContext);
+	const { conferenceInfo, conferenceAddListCheck, getAddJson, listTypeQuestionJson, buttonRadioJson } = useContext(ConferenceContext);
 	const {
 		appInfo,
 		managerRegionObj,
@@ -26,10 +33,11 @@ const ApplySubmit = () => {
 		listTypeQuestionObj,
 		listTypeQuestionEtc,
 		tableTypeQuestionList,
+		buttonRadioResponse,
 	} = useContext(ApplyInfoContext);
 
 	// 신청하기
-	const applyConference_before = () => {
+	const applyConferenceBefore = () => {
 		const fEle = document.messageForm;
 		const scrAndFocus = (target, ment) => {
 			alert(ment);
@@ -40,7 +48,7 @@ const ApplySubmit = () => {
 			ui.checkAndFocus(target);
 		};
 		// 입력값 검사
-		const form_check = (key, ment, reg, obj = appInfo) => {
+		const formCheck = (key, ment, reg, obj = appInfo) => {
 			const target = fEle[key];
 			if (!target) return true;
 			if (!obj[key] || (reg && !reg.test(obj[key]))) {
@@ -49,37 +57,30 @@ const ApplySubmit = () => {
 			} else return true;
 		};
 		/* 기본입력값 */
-		if (!form_check("c2gi_company", "'회사명'을 입력해주세요.")) return;
-		if (!form_check("c2gi_address", "'회사주소'을 입력해주세요.")) return;
-		if (!form_check("c2gi_address_detail", "'상세주소'을 입력해주세요.")) return;
-		if (!form_check("c2pi_name1", "'이름'을 입력해주세요.")) return;
-		if (!form_check("c2pi_team1", "'부서명'을 입력해주세요.")) return;
-		if (!form_check("c2pi_position1", "'직급'을 입력해주세요.")) return;
-		if (!form_check("c2pi_cellphone1", "'연락처'을 입력해주세요.")) return;
+		if (!formCheck("c2giCompany", "'회사명'을 입력해주세요.")) return;
+		if (!formCheck("c2giAddress", "'회사주소'을 입력해주세요.")) return;
+		if (!formCheck("c2giAddressDetail", "'상세주소'을 입력해주세요.")) return;
+		if (!formCheck("c2piName1", "'이름'을 입력해주세요.")) return;
+		if (!formCheck("c2piTeam1", "'부서명'을 입력해주세요.")) return;
+		if (!formCheck("c2piPosition1", "'직급'을 입력해주세요.")) return;
+		if (!formCheck("c2piCellphone1", "'연락처'을 입력해주세요.")) return;
+		if (!formCheck("c2piCellphone1", "'연락처' 형식에 맞지 않습니다.", /^01([0|1|6|7|8|9])-?([0-9]{3,4})-?([0-9]{4})$/)) return;
+		if (!formCheck("c2piEmail1", "'이메일'을 입력해주세요.")) return;
 		if (
-			!form_check(
-				"c2pi_cellphone1",
-				"'연락처' 형식에 맞지 않습니다.",
-				/^01([0|1|6|7|8|9])-?([0-9]{3,4})-?([0-9]{4})$/
-			)
-		)
-			return;
-		if (!form_check("c2pi_email1", "'이메일'을 입력해주세요.")) return;
-		if (
-			!form_check(
-				"c2pi_email1",
+			!formCheck(
+				"c2piEmail1",
 				"'이메일' 형식에 맞지 않습니다.",
 				/^[0-9a-zA-Z]([-_.]?[0-9a-zA-Z])*@[0-9a-zA-Z]([-_.]?[0-9a-zA-Z])*.[a-zA-Z]{2,3}$/i
 			)
 		)
 			return;
 		/*  */
-		if (conference_addListCheck("managerRegion")) {
+		if (conferenceAddListCheck("managerRegion")) {
 			if (!managerRegionObj.sido) {
 				scrAndFocus(fEle["sido"], "'지역 시, 도'를 선택해주세요.");
 				return;
 			}
-			if (conferenceInfo.sigu_area_info.some((v) => v.parent_code == managerRegionObj.sido)) {
+			if (conferenceInfo.siguAreaInfo.some((v) => v.parentCode == managerRegionObj.sido)) {
 				if (!managerRegionObj.sigungu) {
 					scrAndFocus(fEle["sigungu"], "'지역 시, 구'를 선택해주세요.");
 					return;
@@ -87,26 +88,17 @@ const ApplySubmit = () => {
 			}
 		}
 		//
-		if (conference_addListCheck("payInfo")) {
-			if (!form_check("c2pi_paymethod1", "'결제방법'을 입력해주세요.", undefined, payInfoObj)) return;
-			if (payInfoObj.c2pi_paymethod1 == 1) {
-				if (!form_check("c2pi_payname1", "'입금자명'을 입력해주세요.", undefined, payInfoObj)) return;
-				if (!form_check("c2pi_paydate1", "'입금예정일'을 입력해주세요.", undefined, payInfoObj))
-					return;
-				if (!form_check("c2pi_proof1", "'증빙선택'을 입력해주세요.", undefined, payInfoObj)) return;
+		if (conferenceAddListCheck("payInfo")) {
+			if (!formCheck("c2piPaymethod1", "'결제방법'을 입력해주세요.", undefined, payInfoObj)) return;
+			if (payInfoObj.c2piPaymethod1 == 1) {
+				if (!formCheck("c2piPayname1", "'입금자명'을 입력해주세요.", undefined, payInfoObj)) return;
+				if (!formCheck("c2piPaydate1", "'입금예정일'을 입력해주세요.", undefined, payInfoObj)) return;
+				if (!formCheck("c2piProof1", "'증빙선택'을 입력해주세요.", undefined, payInfoObj)) return;
 				if (payInfoObj.c2pi_proof1 == 2) {
+					if (!formCheck("c2piCashphone1", "'휴대폰번호(개인)'을 입력해주세요.", undefined, payInfoObj)) return;
 					if (
-						!form_check(
-							"c2pi_cashphone1",
-							"'휴대폰번호(개인)'을 입력해주세요.",
-							undefined,
-							payInfoObj
-						)
-					)
-						return;
-					if (
-						!form_check(
-							"c2pi_cashphone1",
+						!formCheck(
+							"c2piCashphone1",
 							"'휴대폰번호(개인)' 형식에 맞지 않습니다.",
 							/^01([0|1|6|7|8|9])-?([0-9]{3,4})-?([0-9]{4})$/,
 							payInfoObj
@@ -114,48 +106,37 @@ const ApplySubmit = () => {
 					)
 						return;
 				} else if (payInfoObj.c2pi_proof1 == 3) {
-					if (
-						!form_check(
-							"c2pi_sauplicense1",
-							"'사업자 등록증'을 등록해주세요.",
-							undefined,
-							payInfoObj
-						)
-					)
-						return;
+					if (!formCheck("c2pi_sauplicense1", "'사업자 등록증'을 등록해주세요.", undefined, payInfoObj)) return;
 				}
-			} else if (payInfoObj.c2pi_paymethod1 == 2) {
-				if (!form_check("c2pi_proof2", "'증빙선택'을 입력해주세요.", undefined, payInfoObj)) return;
+			} else if (payInfoObj.c2piPaymethod1 == 2) {
+				if (!formCheck("c2pi_proof2", "'증빙선택'을 입력해주세요.", undefined, payInfoObj)) return;
 			}
 		}
 		//
-		if (conference_addListCheck("twoRadio")) {
+		if (conferenceAddListCheck("twoRadio")) {
 			if (!twoRadio) {
-				scrAndFocus(fEle["twoRadio"], `'${get_addJson("twoRadio")[0]}'를(을) 선택해주세요.`);
+				scrAndFocus(fEle["twoRadio"], `'${getAddJson("twoRadio")[0]}'를(을) 선택해주세요.`);
 				return;
 			}
 		}
 		//
-		if (conference_addListCheck("askNTwoText")) {
+		if (conferenceAddListCheck("askNTwoText")) {
 			if (!askNTwoText) {
-				scrAndFocus(fEle["askNTwoText"], `'${get_addJson("askNTwoText")[0]}'를(을) 선택해주세요.`);
+				scrAndFocus(fEle["askNTwoText"], `'${getAddJson("askNTwoText")[0]}'를(을) 선택해주세요.`);
 				return;
 			}
 		}
 		//
-		if (conference_addListCheck("addTextQuestion")) {
+		if (conferenceAddListCheck("addTextQuestion")) {
 			if (!addTextQuestion) {
-				scrAndFocus(
-					fEle["addTextQuestion"],
-					`'${get_addJson("addTextQuestion")[0]}'를(을) 입력해주세요.`
-				);
+				scrAndFocus(fEle["addTextQuestion"], `'${getAddJson("addTextQuestion")[0]}'를(을) 입력해주세요.`);
 				return;
 			}
 		}
 		//
-		if (conference_addListCheck("listTypeQuestion")) {
-			for (let idx in listTypeQuestion_json) {
-				const info = listTypeQuestion_json[idx];
+		if (conferenceAddListCheck("listTypeQuestion")) {
+			for (let idx in listTypeQuestionJson) {
+				const info = listTypeQuestionJson[idx];
 				if (info.required) {
 					if (info.type == 1) {
 						if (!listTypeQuestionEtc[idx]) {
@@ -172,14 +153,22 @@ const ApplySubmit = () => {
 			}
 		}
 		//
-		if (conference_addListCheck("tableTypeQuestion")) {
+		if (conferenceAddListCheck("tableTypeQuestion")) {
 			if (tableTypeQuestionList.length === 0) {
 				alert("'궁금하신 내용'을 한 개 이상 선택헤주세요.");
 				return;
 			}
 		}
+		//
+		if (conferenceAddListCheck("buttonRadio")) {
+			if (!buttonRadioResponse) {
+				const id = document.getElementById("buttonRadio");
+				scrAndFocus(id, buttonRadioJson.alert);
+				return;
+			}
+		}
 		/*  */
-		if (!form_check("privacy_check", " 개인정보 수집, 이용 동의'를 해주세요.")) return;
+		if (!formCheck("privacy_check", " 개인정보 수집, 이용 동의'를 해주세요.")) return;
 
 		// 성공 시 파라미터값 세팅
 		let submitObj = {
@@ -187,34 +176,37 @@ const ApplySubmit = () => {
 		};
 		const options = []; // 테마로 들어갈 내용들
 		const etcs = []; // 기타 내용들
-		if (conference_addListCheck("managerRegion")) {
+		if (conferenceAddListCheck("managerRegion")) {
 			submitObj = {
 				...submitObj,
 				...managerRegionObj,
 			};
 		}
-		if (conference_addListCheck("twoRadio")) {
+		if (conferenceAddListCheck("twoRadio")) {
 			options.push(twoRadio);
 		}
-		if (conference_addListCheck("payInfo")) {
+		if (conferenceAddListCheck("payInfo")) {
 			submitObj = {
 				...submitObj,
 				...payInfoObj,
 			};
 		}
-		if (conference_addListCheck("askNTwoText")) {
+		if (conferenceAddListCheck("askNTwoText")) {
 			options.push(askNTwoText);
 		}
-		if (conference_addListCheck("addTextQuestion")) {
+		if (conferenceAddListCheck("addTextQuestion")) {
 			etcs.push(addTextQuestion);
 		}
-		if (conference_addListCheck("listTypeQuestion")) {
+		if (conferenceAddListCheck("listTypeQuestion")) {
 			options.push(...Object.values(listTypeQuestionObj));
 			const filter = Object.values(listTypeQuestionEtc).filter((v) => v !== "");
 			if (filter.length > 0) etcs.push(...filter);
 		}
-		if (conference_addListCheck("tableTypeQuestion")) {
+		if (conferenceAddListCheck("tableTypeQuestion")) {
 			etcs.push(...tableTypeQuestionList);
+		}
+		if (conferenceAddListCheck("buttonRadio")) {
+			options.push(buttonRadioResponse);
 		}
 		if (options.length > 0) submitObj.options = options;
 		if (etcs.length > 0) submitObj.etcs = etcs;
@@ -235,14 +227,15 @@ const ApplySubmit = () => {
 		}
 	};
 
-	return <input type="button" value="신청하기" className="btn_confirm" onClick={applyConference_before} />;
+	return <input type="button" value="신청하기" className="btn_confirm" onClick={applyConferenceBefore} />;
 };
 
 export default function AppNormal() {
-	const [formOpen, set_formOpen] = useState(0);
-	const { conferenceInfo, conference_addListCheck, adminOn } = useContext(ConferenceContext);
-	const { appInfo, set_appInfo, change_appInfo, privacyView, set_privacyView, daumPostCode, phoneFormat } =
-		useContext(ApplyInfoContext);
+	const { cName } = useParams();
+
+	const [formOpen, setFormOpen] = useState(0);
+	const { conferenceInfo, conferenceAddListCheck, adminOn } = useContext(ConferenceContext);
+	const { appInfo, setAppInfo, change_appInfo, privacyView, setPrivacyView, daumPostCode, phoneFormat } = useContext(ApplyInfoContext);
 
 	useEffect(() => {
 		if (conferenceInfo.conference_recv_startdate && conferenceInfo.conference_recv_enddate) {
@@ -250,10 +243,9 @@ export default function AppNormal() {
 			const start = new Date(conferenceInfo.conference_recv_startdate + " 00:00:00");
 			const end = new Date(conferenceInfo.conference_recv_enddate + " 23:59:59");
 			if (now < start) {
-				set_formOpen(1);
-			}
-			else if (end < now) set_formOpen(2);
-			else set_formOpen(3);
+				setFormOpen(1);
+			} else if (end < now) setFormOpen(2);
+			else setFormOpen(3);
 		}
 	}, [conferenceInfo]);
 
@@ -278,28 +270,25 @@ export default function AppNormal() {
 			)}
 			{(adminOn || formOpen == 3) && (
 				<>
-					<h2 className="mdl_01_h2">*지금 바로 신청하세요.</h2>
+					<h2 className="mdl_01_h2">* {titleComment(cName)}</h2>
+					{conferenceAddListCheck("buttonRadio") && <ButtonRadio />}
 					<form name="messageForm" method="post">
 						<div className="inquiry_con">
-							<table
-								width="100%"
-								className="form_table form_table_company"
-								style={{ marginBottom: "30px" }}
-							>
+							<table width="100%" className="form_table form_table_company" style={{ marginBottom: "30px" }}>
 								<tbody>
 									<tr>
 										<th>회사명</th>
 										<td>
 											<input
 												type="text"
-												id="c2gi_company"
-												name="c2gi_company"
+												id="c2giCompany"
+												name="c2giCompany"
 												className="input"
 												size="30"
 												title="text"
 												placeholder="회사명"
 												maxLength="50"
-												value={appInfo.c2gi_company}
+												value={appInfo.c2giCompany}
 												onChange={change_appInfo}
 											/>
 										</td>
@@ -330,26 +319,26 @@ export default function AppNormal() {
 														<td>
 															<input
 																type="text"
-																name="c2gi_address"
-																id="c2gi_address"
+																name="c2giAddress"
+																id="c2giAddress"
 																className="input"
 																title="text"
 																placeholder="회사주소"
 																readOnly
 																onClick={daumPostCode}
-																defaultValue={appInfo.c2gi_address}
+																defaultValue={appInfo.c2giAddress}
 															/>
 														</td>
 														<td>
 															<input
 																type="text"
-																name="c2gi_address_detail"
-																id="c2gi_address_detail"
+																name="c2giAddressDetail"
+																id="c2giAddressDetail"
 																className="input"
 																title="text"
 																placeholder="상세주소"
 																maxLength="50"
-																value={appInfo.c2gi_address_detail}
+																value={appInfo.c2giAddressDetail}
 																onChange={change_appInfo}
 															/>
 															<input type="hidden" name="chk_system_type" />
@@ -359,7 +348,7 @@ export default function AppNormal() {
 											</table>
 										</td>
 									</tr>
-									{conference_addListCheck("managerRegion") && <ManagerRegion />}
+									{conferenceAddListCheck("managerRegion") && <ManagerRegion />}
 								</tbody>
 							</table>
 							<table width="100%" className="form_table">
@@ -370,13 +359,13 @@ export default function AppNormal() {
 										<td>
 											<input
 												type="text"
-												id="c2pi_name1"
-												name="c2pi_name1"
+												id="c2piName1"
+												name="c2piName1"
 												className="input"
 												title="text"
 												placeholder="이름"
 												maxLength="50"
-												value={appInfo.c2pi_name1}
+												value={appInfo.c2piName1}
 												onChange={change_appInfo}
 											/>
 										</td>
@@ -384,13 +373,13 @@ export default function AppNormal() {
 										<td>
 											<input
 												type="text"
-												id="c2pi_team1"
-												name="c2pi_team1"
+												id="c2piTeam1"
+												name="c2piTeam1"
 												className="input"
 												title="text"
 												placeholder="부서명"
 												maxLength="50"
-												value={appInfo.c2pi_team1}
+												value={appInfo.c2piTeam1}
 												onChange={change_appInfo}
 											/>
 										</td>
@@ -398,13 +387,13 @@ export default function AppNormal() {
 										<td>
 											<input
 												type="text"
-												id="c2pi_position1"
-												name="c2pi_position1"
+												id="c2piPosition1"
+												name="c2piPosition1"
 												className="input"
 												title="text"
 												placeholder="직급"
 												maxLength="50"
-												value={appInfo.c2pi_position1}
+												value={appInfo.c2piPosition1}
 												onChange={change_appInfo}
 											/>
 										</td>
@@ -415,11 +404,11 @@ export default function AppNormal() {
 											{/* <!-- 모바일 이슈 keyup event만 있으면, 모바일에서 복/붙 또는 자동완성 시 함수 작동 안함 onChange 추가 --> */}
 											<input
 												type="tel"
-												id="c2pi_cellphone1"
-												name="c2pi_cellphone1"
+												id="c2piCellphone1"
+												name="c2piCellphone1"
 												onKeyUp={(e) => phoneFormat(e, change_appInfo)}
 												onChange={(e) => phoneFormat(e, change_appInfo)}
-												value={appInfo.c2pi_cellphone1}
+												value={appInfo.c2piCellphone1}
 												maxLength="13"
 												className="input"
 												title="text"
@@ -430,26 +419,26 @@ export default function AppNormal() {
 										<td colSpan="3">
 											<input
 												type="email"
-												id="c2pi_email1"
-												name="c2pi_email1"
+												id="c2piEmail1"
+												name="c2piEmail1"
 												className="input"
 												title="주소입력"
 												placeholder="이메일 주소입력"
 												maxLength="50"
-												value={appInfo.c2pi_email1}
+												value={appInfo.c2piEmail1}
 												onChange={change_appInfo}
 											/>
 										</td>
 									</tr>
-									{conference_addListCheck("twoRadio") && <TwoRadio />}
-									{conference_addListCheck("askNTwoText") && <AskNTwoText />}
-									{conference_addListCheck("addTextQuestion") && <AddTextQuestion />}
-									{conference_addListCheck("listTypeQuestion") && <ListTypeQuestion />}
-									{conference_addListCheck("tableTypeQuestion") && <TableTypeQuestion />}
+									{conferenceAddListCheck("twoRadio") && <TwoRadio />}
+									{conferenceAddListCheck("askNTwoText") && <AskNTwoText />}
+									{conferenceAddListCheck("addTextQuestion") && <AddTextQuestion />}
+									{conferenceAddListCheck("listTypeQuestion") && <ListTypeQuestion />}
+									{conferenceAddListCheck("tableTypeQuestion") && <TableTypeQuestion />}
 								</tbody>
 							</table>
 							<br />
-							{conference_addListCheck("payInfo") && <PayInfo />}
+							{conferenceAddListCheck("payInfo") && <PayInfo />}
 
 							{/* 개인정보 수집, 이용 동의 */}
 							<div className="privacy-item toggle-item toggle-open" style={{ clear: "both" }}>
@@ -469,22 +458,20 @@ export default function AppNormal() {
 												value="Y"
 												checked={appInfo.privacy_check}
 												onChange={(e) => {
-													set_appInfo({
+													setAppInfo({
 														...appInfo,
 														privacy_check: e.target.checked,
 													});
 												}}
 											/>
 											<label htmlFor="privacyCheck">
-												<span style={{ fontSize: "0.8em" }}>
-													개인정보 수집,이용 동의
-												</span>
+												<span style={{ fontSize: "0.8em" }}>개인정보 수집,이용 동의</span>
 											</label>
 										</div>
 									</div>
 									<span
 										className="option"
-										onClick={() => set_privacyView(!privacyView)}
+										onClick={() => setPrivacyView(!privacyView)}
 										style={{
 											lineHeight: "19px",
 											verticalAlign: "top",

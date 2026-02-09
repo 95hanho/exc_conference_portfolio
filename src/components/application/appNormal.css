@@ -42,6 +42,7 @@
 	display: block;
 	font-size: 1rem;
 	color: #fff;
+	margin-top: 16px;
 }
 .application-area .btn_link {
 	display: inline-block;
@@ -662,6 +663,7 @@
 		width: 90%;
 		max-width: 1080px;
 		margin: 0 auto;
+		margin-top: 16px;
 		padding-bottom: 3rem;
 	}
 }
@@ -691,6 +693,7 @@
 		width: 90%;
 		max-width: 1080px;
 		margin: 0 auto;
+		margin-top: 16px;
 		padding-bottom: 3rem;
 	}
 }

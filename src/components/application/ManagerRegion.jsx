@@ -4,7 +4,7 @@ import { ConferenceContext } from "../../context/ConferenceProvider";
 
 export default function ManagerRegion() {
 	const { conferenceInfo } = useContext(ConferenceContext);
-	const { managerRegionObj, set_managerRegionObj } = useContext(ApplyInfoContext);
+	const { managerRegionObj, setManagerRegionObj } = useContext(ApplyInfoContext);
 
 	return (
 		<tr id="location_area">
@@ -12,8 +12,7 @@ export default function ManagerRegion() {
 			<td colSpan="5">
 				<div className="sido-name">
 					<span>
-						지역 선택{" "}
-						<span style={{ color: "#f00", marginLeft: "10px" }}>* 담당자 지정을 위해 필요</span>
+						지역 선택 <span style={{ color: "#f00", marginLeft: "10px" }}>* 담당자 지정을 위해 필요</span>
 					</span>
 				</div>
 				<div style={{ display: "flex" }}>
@@ -22,7 +21,7 @@ export default function ManagerRegion() {
 						id="slt_sido_code"
 						value={managerRegionObj.sido}
 						onChange={(e) =>
-							set_managerRegionObj({
+							setManagerRegionObj({
 								...managerRegionObj,
 								sido: e.target.value,
 								sigungu: "",
@@ -49,7 +48,7 @@ export default function ManagerRegion() {
 								id="slt_sigu_code"
 								value={managerRegionObj.sigungu}
 								onChange={(e) =>
-									set_managerRegionObj({
+									setManagerRegionObj({
 										...managerRegionObj,
 										sigungu: e.target.value,
 									})

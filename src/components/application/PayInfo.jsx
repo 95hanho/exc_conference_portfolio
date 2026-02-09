@@ -8,7 +8,7 @@ import moment from "moment";
 
 export default function PayInfo() {
 	const { conferenceInfo } = useContext(ConferenceContext);
-	const { payInfoObj, set_payInfoObj, change_payInfoObj, phoneFormat } = useContext(ApplyInfoContext);
+	const { payInfoObj, setPayInfoObj, change_payInfoObj, phoneFormat } = useContext(ApplyInfoContext);
 
 	return (
 		<>
@@ -68,7 +68,7 @@ export default function PayInfo() {
 										name="c2pi_paydate1"
 										selected={payInfoObj.c2pi_paydate1 ? new Date(payInfoObj.c2pi_paydate1) : new Date()}
 										onChange={(date) =>
-											set_payInfoObj({
+											setPayInfoObj({
 												...payInfoObj,
 												c2pi_paydate1: moment(date).format("YYYY-MM-DD"),
 											})
@@ -164,9 +164,7 @@ export default function PayInfo() {
 														alert("첨부파일은 10MB 이내로 해주세요.");
 														e.target.value = "";
 														return false;
-													} else if (
-														!["image/jpeg", "image/png", "application/pdf"].includes(fileType)
-													) {
+													} else if (!["image/jpeg", "image/png", "application/pdf"].includes(fileType)) {
 														alert("잘못된 파일 형식입니다.");
 														e.target.value = "";
 														return false;

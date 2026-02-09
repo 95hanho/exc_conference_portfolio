@@ -17,7 +17,7 @@ export default function Footer() {
 						<dd>서울시 송파구 중대로 121 롯데캐슬파인힐 2층 엑스퍼트컨설팅</dd>
 					</dl>
 					<span className="link">
-						<span>신청문의</span> {conferenceInfo?.conference_inquiry}
+						<span>신청문의</span> {conferenceInfo?.conferenceInquiry}
 					</span>
 					<p>Copyrightⓒ EXPERT Consulting All rights reserved.</p>
 				</div>
