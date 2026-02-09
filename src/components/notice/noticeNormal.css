@@ -3,6 +3,10 @@
 	text-align: center;
 	margin: 0 auto;
 }
+#noticeNormal .img-not-loding {
+	font-size:20px;
+	padding:50px 15px;
+}
 #noticeNormal p img {
 	display: none;
 }

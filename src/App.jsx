@@ -7,7 +7,7 @@ import NotPage from "./components/NotPage.jsx";
 import { ConferenceProvider } from "./context/ConferenceProvider.jsx";
 import { ApplyInfoProvider } from "./context/ApplyInfoProvider.jsx";
 
-const Change_router = () => {
+const ChangeRouter = () => {
 	const location = useLocation();
 	useEffect(() => {}, [location.pathname]);
 };
@@ -26,7 +26,7 @@ function App() {
 			<div className="wrapper">
 				<BrowserRouter basename="/conference">
 					<AxiosInterceptor>
-						<Change_router />
+						<ChangeRouter />
 						<Routes>
 							<Route path="/" element={<GO_PORTFOLIO />} />
 							<Route path="/notPage" element={<NotPage />} />

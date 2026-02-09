@@ -34,7 +34,7 @@ const phoneFormat = (e, change_fnc) => {
 export const ApplyInfoProvider = ({ children }) => {
 	const { cName } = useParams();
 
-	const [appInfo, set_appInfo] = useState({
+	const [appInfo, setAppInfo] = useState({
 		conference_code: cName,
 		c2gi_company: "", // 회사명
 		c2gi_post: "", // 우편번호
@@ -49,19 +49,19 @@ export const ApplyInfoProvider = ({ children }) => {
 	});
 	const change_appInfo = (e, value) => {
 		if (value)
-			set_appInfo({
+			setAppInfo({
 				...appInfo,
 				[e.target.name]: value,
 			});
 		else
-			set_appInfo({
+			setAppInfo({
 				...appInfo,
 				[e.target.name]: e.target.value,
 			});
 	};
 	// 주소 API
 	const daumPostCode = () => {
-		new window.daum.Postcode({
+		new window.kakao.Postcode({
 			oncomplete: (data) => {
 				if (data.userSelectedType === "R") {
 					// 사용자가 도로명 주소를 선택했을 경우
@@ -73,19 +73,19 @@ export const ApplyInfoProvider = ({ children }) => {
 				}
 				// 우편번호를 입력한다.
 				appInfo.c2gi_post = data.zonecode;
-				set_appInfo({ ...appInfo });
+				setAppInfo({ ...appInfo });
 			},
 		}).open({
 			popupKey: "addpopup1",
 		});
 	};
-	const [managerRegionObj, set_managerRegionObj] = useState({
+	const [managerRegionObj, setManagerRegionObj] = useState({
 		sido: "", // 시도
 		sigungu: "", // 시구
 	});
-	const [twoRadio, set_twoRadio] = useState("");
+	const [twoRadio, setTwoRadio] = useState("");
 	//
-	const [payInfoObj, set_payInfoObj] = useState({
+	const [payInfoObj, setPayInfoObj] = useState({
 		c2pi_paymethod1: 0, // 결제방법
 		c2pi_payname1: "", // 입금자명
 		c2pi_paydate1: "", // 입금예정일
@@ -96,37 +96,39 @@ export const ApplyInfoProvider = ({ children }) => {
 	});
 	const change_payInfoObj = (e, value) => {
 		if (value)
-			set_payInfoObj({
+			setPayInfoObj({
 				...payInfoObj,
 				[e.target.name]: value,
 			});
 		else
-			set_payInfoObj({
+			setPayInfoObj({
 				...payInfoObj,
 				[e.target.name]: e.target.value,
 			});
 	};
+	/* -------- 추가 입력 사항 -------- */
+	// 2024년 =======================
 	//
-	const [askNTwoText, set_askNTwoText] = useState("");
+	const [askNTwoText, setAskNTwoText] = useState("");
 	//
-	const [addTextQuestion, set_addTextQuestion] = useState("");
+	const [addTextQuestion, setAddTextQuestion] = useState("");
 	//
-	const [listTypeQuestionEtc, set_listTypeQuestionEtc] = useState({});
+	const [listTypeQuestionEtc, setListTypeQuestionEtc] = useState({});
 	const change_listTypeQuestionEtc = (e) => {
-		set_listTypeQuestionEtc({
+		setListTypeQuestionEtc({
 			...listTypeQuestionEtc,
 			[e.target.name.replace("listTypeEtc_", "")]: e.target.value,
 		});
 	};
-	const [listTypeQuestionObj, set_listTypeQuestionObj] = useState({});
+	const [listTypeQuestionObj, setListTypeQuestionObj] = useState({});
 	const change_listTypeQuestionObj = (e, cancel) => {
-		set_listTypeQuestionObj({
+		setListTypeQuestionObj({
 			...listTypeQuestionObj,
 			[e.target.name.replace("listTypeOpt_", "")]: e.target.value,
 		});
 	};
 	//
-	const [tableTypeQuestionList, set_tableTypeQuestionList] = useState([]);
+	const [tableTypeQuestionList, setTableTypeQuestionList] = useState([]);
 	const change_tableTypeQuestionList = (e, ordering) => {
 		let list = [...tableTypeQuestionList];
 		let storeIdx = 0;
@@ -142,11 +144,15 @@ export const ApplyInfoProvider = ({ children }) => {
 		}
 		if (e.target.checked) list.splice(storeIdx, 0, e.target.value);
 		else list = list.filter((v) => v !== e.target.value);
-		set_tableTypeQuestionList([...list]);
+		setTableTypeQuestionList([...list]);
 	};
+	// 2025년 =======================
+	//
+	const [buttonRadioResponse, setButtonRadioResponse] = useState("");
+	/* -------- 추가 입력 사항 -------- */
 	//
 	useEffect(() => {
-		set_payInfoObj({
+		setPayInfoObj({
 			...payInfoObj,
 			c2pi_payname1: "", // 입금자명
 			c2pi_paydate1: "", // 입금예정일
@@ -158,42 +164,46 @@ export const ApplyInfoProvider = ({ children }) => {
 	}, [payInfoObj.c2pi_paymethod1]);
 	//
 	useEffect(() => {
-		set_payInfoObj({
+		setPayInfoObj({
 			...payInfoObj,
 			c2pi_cashphone1: "",
 			c2pi_sauplicense1: null,
 		});
 	}, [payInfoObj.c2pi_proof1]);
 	// 개인정보 수집, 이용동의 내용보기
-	const [privacyView, set_privacyView] = useState(false);
+	const [privacyView, setPrivacyView] = useState(false);
 
 	return (
 		<ApplyInfoContext.Provider
 			value={{
 				appInfo,
-				set_appInfo,
+				setAppInfo,
 				change_appInfo,
 				managerRegionObj,
-				set_managerRegionObj,
+				setManagerRegionObj,
 				twoRadio,
-				set_twoRadio,
+				setTwoRadio,
 				payInfoObj,
-				set_payInfoObj,
+				setPayInfoObj,
 				change_payInfoObj,
+				//
 				askNTwoText,
-				set_askNTwoText,
+				setAskNTwoText,
 				addTextQuestion,
-				set_addTextQuestion,
+				setAddTextQuestion,
 				listTypeQuestionObj,
-				set_listTypeQuestionObj,
+				setListTypeQuestionObj,
 				change_listTypeQuestionObj,
 				listTypeQuestionEtc,
 				change_listTypeQuestionEtc,
 				tableTypeQuestionList,
-				set_tableTypeQuestionList,
+				setTableTypeQuestionList,
 				change_tableTypeQuestionList,
+				buttonRadioResponse,
+				setButtonRadioResponse,
+				//
 				privacyView,
-				set_privacyView,
+				setPrivacyView,
 				daumPostCode,
 				phoneFormat,
 			}}

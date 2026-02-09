@@ -1,6 +1,7 @@
 .notice-img {
 	background-position: center 0;
 	background-repeat: no-repeat;
+	background-size: 100% 100%;
 }
 /* AllLoding */
 .loding-wrap {
@@ -30,4 +31,12 @@
 }
 .application-area .form_table input:focus::placeholder {
 	color: rgba(39, 34, 34, 0.5);
+}
+.conference-main {
+	/* 초반 페이드인(깜빡임 완화) */
+	opacity: 0;
+	transition: opacity 180ms ease;
+}
+.conference-main.ready {
+	opacity: 1;
 }
