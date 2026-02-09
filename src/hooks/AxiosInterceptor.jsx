@@ -2,8 +2,7 @@ import axios from "axios";
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 
-const instance = axios.create({
-});
+const instance = axios.create({});
 
 const baseURL1 = process.env.VITE_BASEURL;
 
@@ -28,6 +27,9 @@ const AxiosInterceptor = ({ children }) => {
   };
   // 응답 에러
   const responseReject = (err) => {
+    if (err.response.status === 403) {
+      alert("권한이 없습니다.");
+    }
     return Promise.reject(err.response);
   };
 

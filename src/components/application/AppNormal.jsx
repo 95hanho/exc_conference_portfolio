@@ -176,37 +176,35 @@ const ApplySubmit = () => {
 		};
 		const options = []; // 테마로 들어갈 내용들
 		const etcs = []; // 기타 내용들
-		if (conferenceAddListCheck("managerRegion")) {
+		if (conference_addListCheck("managerRegion")) {
 			submitObj = {
 				...submitObj,
-				...managerRegionObj,
+				sido: managerRegionObj.sido,
+				sigungu: managerRegionObj.sigungu || null,
 			};
 		}
-		if (conferenceAddListCheck("twoRadio")) {
+		if (conference_addListCheck("twoRadio")) {
 			options.push(twoRadio);
 		}
-		if (conferenceAddListCheck("payInfo")) {
+		if (conference_addListCheck("payInfo")) {
 			submitObj = {
 				...submitObj,
 				...payInfoObj,
 			};
 		}
-		if (conferenceAddListCheck("askNTwoText")) {
+		if (conference_addListCheck("askNTwoText")) {
 			options.push(askNTwoText);
 		}
-		if (conferenceAddListCheck("addTextQuestion")) {
+		if (conference_addListCheck("addTextQuestion")) {
 			etcs.push(addTextQuestion);
 		}
-		if (conferenceAddListCheck("listTypeQuestion")) {
+		if (conference_addListCheck("listTypeQuestion")) {
 			options.push(...Object.values(listTypeQuestionObj));
 			const filter = Object.values(listTypeQuestionEtc).filter((v) => v !== "");
 			if (filter.length > 0) etcs.push(...filter);
 		}
-		if (conferenceAddListCheck("tableTypeQuestion")) {
+		if (conference_addListCheck("tableTypeQuestion")) {
 			etcs.push(...tableTypeQuestionList);
-		}
-		if (conferenceAddListCheck("buttonRadio")) {
-			options.push(buttonRadioResponse);
 		}
 		if (options.length > 0) submitObj.options = options;
 		if (etcs.length > 0) submitObj.etcs = etcs;
@@ -214,6 +212,7 @@ const ApplySubmit = () => {
 		if (!submitObj.c2pi_sauplicense1) delete submitObj.c2pi_sauplicense1;
 		const confirmCheck = confirm("신청완료 하시겠습니까??");
 		if (confirmCheck) {
+			// console.log(submitObj);
 			applyConference(submitObj)
 				.then(({ data }) => {
 					alert("신청 완료되었습니다.\n감사합니다.");
